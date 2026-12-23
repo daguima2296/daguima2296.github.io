@@ -1,0 +1,17 @@
+{
+  "aujourdhui": "2026-12-23",
+  "regles": {
+    "retard_max_jours": 7,
+    "retour_jours": 30,
+    "remboursement_jours": 14,
+    "plafond_auto": 150
+  },
+  "commandes": {
+    "48213": {"article": "Casque audio", "montant": 89, "statut": "en_route", "prevue": "2026-12-14"},
+    "53071": {"article": "Lampe de bureau", "montant": 34.9, "statut": "en_route", "prevue": "2026-12-21"},
+    "50342": {"article": "Cafetière", "montant": 64.9, "statut": "livree", "livree": "2026-12-19"},
+    "47788": {"article": "Tablette", "montant": 319, "statut": "retour_recu", "retour": "2026-12-04"},
+    "52660": {"article": "Trois romans", "montant": 27.5, "statut": "preparation", "prevue": "2026-12-28"},
+    "45120": {"article": "Robot de cuisine", "montant": 240, "statut": "livree", "livree": "2026-09-03"}
+  }
+}

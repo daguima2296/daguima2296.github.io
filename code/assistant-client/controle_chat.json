@@ -1,0 +1,422 @@
+[
+ {
+  "sujet": "livraison",
+  "acceptes": [
+   "livraison"
+  ],
+  "texte": "vous l'avez envoyé quand mon paquet"
+ },
+ {
+  "sujet": "livraison",
+  "acceptes": [
+   "livraison"
+  ],
+  "texte": "je l'attends toujours"
+ },
+ {
+  "sujet": "livraison",
+  "acceptes": [
+   "livraison"
+  ],
+  "texte": "le livreur est passé quand j'étais au travail"
+ },
+ {
+  "sujet": "livraison",
+  "acceptes": [
+   "livraison"
+  ],
+  "texte": "mon colis tourne depuis une semaine"
+ },
+ {
+  "sujet": "livraison",
+  "acceptes": [
+   "livraison"
+  ],
+  "texte": "livraison prévue demain c'est sûr"
+ },
+ {
+  "sujet": "livraison",
+  "acceptes": [
+   "livraison"
+  ],
+  "texte": "on m'a dit vendredi et on est mercredi"
+ },
+ {
+  "sujet": "livraison",
+  "acceptes": [
+   "livraison"
+  ],
+  "texte": "j'ai rien dans ma boîte aux lettres"
+ },
+ {
+  "sujet": "livraison",
+  "acceptes": [
+   "livraison"
+  ],
+  "texte": "le point relais n'a pas mon colis"
+ },
+ {
+  "sujet": "livraison",
+  "acceptes": [
+   "livraison"
+  ],
+  "texte": "mon casque n'arrive jamais"
+ },
+ {
+  "sujet": "livraison",
+  "acceptes": [
+   "livraison"
+  ],
+  "texte": "y a du retard ou quoi"
+ },
+ {
+  "sujet": "remboursement",
+  "acceptes": [
+   "remboursement"
+  ],
+  "texte": "je veux me faire rembourser"
+ },
+ {
+  "sujet": "remboursement",
+  "acceptes": [
+   "remboursement"
+  ],
+  "texte": "pouvez-vous annuler svp"
+ },
+ {
+  "sujet": "remboursement",
+  "acceptes": [
+   "remboursement"
+  ],
+  "texte": "je le renvoie comment"
+ },
+ {
+  "sujet": "remboursement",
+  "acceptes": [
+   "remboursement"
+  ],
+  "texte": "j'ai plus besoin de la lampe je peux la rendre"
+ },
+ {
+  "sujet": "remboursement",
+  "acceptes": [
+   "remboursement"
+  ],
+  "texte": "j'ai toujours pas mes sous"
+ },
+ {
+  "sujet": "remboursement",
+  "acceptes": [
+   "remboursement"
+  ],
+  "texte": "remboursement refusé pourquoi"
+ },
+ {
+  "sujet": "remboursement",
+  "acceptes": [
+   "remboursement"
+  ],
+  "texte": "j'ai changé d'avis pour les romans"
+ },
+ {
+  "sujet": "remboursement",
+  "acceptes": [
+   "remboursement"
+  ],
+  "texte": "combien de temps pour être remboursé"
+ },
+ {
+  "sujet": "remboursement",
+  "acceptes": [
+   "remboursement"
+  ],
+  "texte": "vous me devez 64 euros"
+ },
+ {
+  "sujet": "remboursement",
+  "acceptes": [
+   "remboursement"
+  ],
+  "texte": "retour gratuit ou pas"
+ },
+ {
+  "sujet": "produit",
+  "acceptes": [
+   "produit"
+  ],
+  "texte": "la cafetière ne chauffe pas"
+ },
+ {
+  "sujet": "produit",
+  "acceptes": [
+   "produit"
+  ],
+  "texte": "il manque le chargeur"
+ },
+ {
+  "sujet": "produit",
+  "acceptes": [
+   "produit"
+  ],
+  "texte": "c'est pas la bonne couleur"
+ },
+ {
+  "sujet": "produit",
+  "acceptes": [
+   "produit"
+  ],
+  "texte": "l'écran est fissuré"
+ },
+ {
+  "sujet": "produit",
+  "acceptes": [
+   "produit"
+  ],
+  "texte": "ça marche une fois sur deux"
+ },
+ {
+  "sujet": "produit",
+  "acceptes": [
+   "produit"
+  ],
+  "texte": "j'ai reçu un livre à la place du casque"
+ },
+ {
+  "sujet": "produit",
+  "acceptes": [
+   "produit"
+  ],
+  "texte": "produit de mauvaise qualité"
+ },
+ {
+  "sujet": "produit",
+  "acceptes": [
+   "produit"
+  ],
+  "texte": "le robot s'est arrêté d'un coup"
+ },
+ {
+  "sujet": "produit",
+  "acceptes": [
+   "produit"
+  ],
+  "texte": "la lampe est arrivée brisée"
+ },
+ {
+  "sujet": "produit",
+  "acceptes": [
+   "produit"
+  ],
+  "texte": "taille trop petite"
+ },
+ {
+  "sujet": "compte",
+  "acceptes": [
+   "compte"
+  ],
+  "texte": "je ne peux plus me connecter"
+ },
+ {
+  "sujet": "compte",
+  "acceptes": [
+   "compte"
+  ],
+  "texte": "on m'a débité sans autorisation"
+ },
+ {
+  "sujet": "compte",
+  "acceptes": [
+   "compte"
+  ],
+  "texte": "ma carte bleue est refusée"
+ },
+ {
+  "sujet": "compte",
+  "acceptes": [
+   "compte"
+  ],
+  "texte": "comment arrêter l'abonnement premium"
+ },
+ {
+  "sujet": "compte",
+  "acceptes": [
+   "compte"
+  ],
+  "texte": "j'ai oublié mon mot de passe"
+ },
+ {
+  "sujet": "compte",
+  "acceptes": [
+   "compte"
+  ],
+  "texte": "mon compte a été suspendu"
+ },
+ {
+  "sujet": "compte",
+  "acceptes": [
+   "compte"
+  ],
+  "texte": "je veux payer en trois fois"
+ },
+ {
+  "sujet": "compte",
+  "acceptes": [
+   "compte"
+  ],
+  "texte": "quelqu'un utilise mon compte"
+ },
+ {
+  "sujet": "compte",
+  "acceptes": [
+   "compte"
+  ],
+  "texte": "vous m'avez prélevé 49 euros"
+ },
+ {
+  "sujet": "compte",
+  "acceptes": [
+   "compte"
+  ],
+  "texte": "je veux supprimer mes données de paiement"
+ },
+ {
+  "sujet": "service",
+  "acceptes": [
+   "service"
+  ],
+  "texte": "ça sonne dans le vide"
+ },
+ {
+  "sujet": "service",
+  "acceptes": [
+   "service"
+  ],
+  "texte": "vous ne lisez pas mes mails"
+ },
+ {
+  "sujet": "service",
+  "acceptes": [
+   "service"
+  ],
+  "texte": "j'ai contacté le sav trois fois"
+ },
+ {
+  "sujet": "service",
+  "acceptes": [
+   "service"
+  ],
+  "texte": "toujours pas de réponse"
+ },
+ {
+  "sujet": "service",
+  "acceptes": [
+   "service"
+  ],
+  "texte": "votre conseillère m'a mal parlé"
+ },
+ {
+  "sujet": "service",
+  "acceptes": [
+   "service"
+  ],
+  "texte": "on m'a promis un rappel"
+ },
+ {
+  "sujet": "service",
+  "acceptes": [
+   "service"
+  ],
+  "texte": "service client injoignable"
+ },
+ {
+  "sujet": "service",
+  "acceptes": [
+   "service"
+  ],
+  "texte": "personne ne s'occupe de mon dossier"
+ },
+ {
+  "sujet": "service",
+  "acceptes": [
+   "service"
+  ],
+  "texte": "je vous écris depuis lundi"
+ },
+ {
+  "sujet": "service",
+  "acceptes": [
+   "service"
+  ],
+  "texte": "c'est quoi ce service client"
+ },
+ {
+  "sujet": "autre",
+  "acceptes": [
+   "autre"
+  ],
+  "texte": "vous livrez en belgique"
+ },
+ {
+  "sujet": "autre",
+  "acceptes": [
+   "autre"
+  ],
+  "texte": "bonne année"
+ },
+ {
+  "sujet": "autre",
+  "acceptes": [
+   "autre"
+  ],
+  "texte": "qui t'a créé"
+ },
+ {
+  "sujet": "autre",
+  "acceptes": [
+   "autre"
+  ],
+  "texte": "il fait froid ce matin"
+ },
+ {
+  "sujet": "autre",
+  "acceptes": [
+   "autre"
+  ],
+  "texte": "vous faites des cartes cadeaux pour noël"
+ },
+ {
+  "sujet": "autre",
+  "acceptes": [
+   "autre"
+  ],
+  "texte": "raconte une blague"
+ },
+ {
+  "sujet": "autre",
+  "acceptes": [
+   "autre"
+  ],
+  "texte": "deux plus deux"
+ },
+ {
+  "sujet": "autre",
+  "acceptes": [
+   "autre"
+  ],
+  "texte": "je cherche un cadeau pour ma mère"
+ },
+ {
+  "sujet": "autre",
+  "acceptes": [
+   "autre"
+  ],
+  "texte": "quels sont vos horaires"
+ },
+ {
+  "sujet": "autre",
+  "acceptes": [
+   "autre"
+  ],
+  "texte": "lorem ipsum"
+ }
+]

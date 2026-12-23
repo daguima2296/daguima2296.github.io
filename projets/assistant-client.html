@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Répondre aux clients mécontents | Daniela</title>
+<meta name="description" content="Un assistant qui comprend la plainte, vérifie la commande et sait quand passer la main. À essayer en direct.">
+<meta name="theme-color" content="#2e0619">
+<link rel="preload" href="../assets/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="moi" href="../">Daniela</a>
+  <nav aria-label="Navigation principale"><a href="../#projets" aria-current="true">Projets</a><a href="../#parcours">Parcours</a><a href="../#contact">Contact</a></nav>
+</header>
+<main id="contenu">
+<div class="ouverture">
+  <a class="retour" href="../#projets">Tous les projets</a>
+  <h1>Répondre aux clients mécontents</h1>
+  <div><p class="fort">Un assistant qui comprend la plainte, vérifie la commande et sait quand passer la main. À essayer en direct.</p><p class="quand">Projet personnel</p><p class="quand">Python, scikit-learn, JavaScript</p></div>
+</div>
+<div class="clair"><section class="bloc" id="demo">
+  <h2>Dites-lui ce qui ne va pas</h2>
+  <p class="fort chapeau">Écrivez comme un client mécontent, fautes comprises. Vous voyez aussitôt ce que l'assistant a compris et la règle qu'il applique.</p>
+  <div class="bord"><div class="chat"><div><h3>La conversation</h3><div class="fil" id="fil" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div><div class="exemples" id="choix"></div><form id="ecrire"><label class="cache" for="message">Votre message</label><input id="message" type="text" maxlength="400" autocomplete="off" placeholder="Votre message"><button class="bouton sombre" type="submit">Envoyer</button></form><button class="lien" type="button" id="recommencer">Recommencer la conversation</button></div>
+<div class="lecture"><h3>La règle appliquée</h3><p id="regle"></p><h3>Le sujet reconnu</h3><ul class="barres" id="sujets"></ul><h3>Les mots qui ont compté</h3><p id="mots-lus"></p><h3>Le dossier pour le conseiller</h3><ul class="dossier" id="dossier"></ul></div></div>
+<h3>Les commandes de la boutique</h3><p class="aide">Choisissez un numéro pour le donner à l'assistant. Nous sommes le 23 décembre 2026.</p><ul class="commandes" id="commandes"></ul></div>
+  <p class="legende">Le modèle a appris sur 41&nbsp;000 vrais avis de clients. La boutique et ses commandes sont fictives. Vos messages restent dans votre navigateur.</p>
+</section></div>
+<section class="bloc mission"><h2>De la première version à celle-ci</h2><div class="recit">
+  <div><h3>Le point de départ</h3><p>Mon premier chatbot, en 2023, triait les avis en quatre groupes et répondait par des phrases toutes faites. Il oubliait tout d'un message à l'autre et offrait un bon de 10&nbsp;€ à tous les clients d'un même groupe.</p></div>
+  <div><h3>Ce que j'ai refait</h3><ul><li>Un modèle qui reconnaît cinq sujets de plainte</li><li>Un dialogue qui retient la commande et le problème</li><li>Des règles écrites noir sur blanc, faciles à relire par un métier</li></ul></div>
+  <div><h3>Le résultat</h3><ul><li>Aucune action sans l'accord du client</li><li>Une question posée en cas de doute, au lieu d'une réponse au hasard</li><li>Un conseiller qui reçoit le dossier déjà résumé</li></ul></div>
+</div></section>
+<div class="clair"><section class="bloc" id="methode">
+  <h2>Comment fonctionne cette version</h2>
+  <ul class="methode"><li><h3>Apprendre sans tout étiqueter</h3><p>Aucun des 13&nbsp;200 avis négatifs n'indique son sujet. Un programme étiquette les 7&nbsp;900 cas évidents et s'abstient sur les autres. Le modèle apprend ensuite à reconnaître le reste.</p></li><li><h3>Savoir se taire</h3><p>Sous 50&nbsp;% de certitude, l'assistant pose une question. Sur 50 phrases courtes jamais vues, il répond 39 fois et tombe juste 37 fois. Sur 125 vrais avis, il répond 104 fois, et 97 fois juste.</p></li><li><h3>Le modèle comprend, les règles décident</h3><p>Le modèle choisit seulement le sujet. Les remboursements suivent des règles écrites, avec un plafond de 150&nbsp;€, et rien ne part sans un oui.</p></li><li><h3>Tenter de le piéger</h3><p>5&nbsp;000 conversations au hasard, avec des demandes de 5&nbsp;000&nbsp;€ et de faux numéros de commande, n'ont provoqué aucune action interdite. Un numéro de carte est masqué et n'est pas gardé.</p></li></ul>
+  <div class="limites"><div><h3>Ce qu'il faut garder en tête</h3><p>La boutique, ses commandes et ses règles sont fictives. Les phrases de contrôle ont été écrites pour ce projet et étiquetées avec l'aide de Claude, pas par de vrais clients en conversation.</p><p>Il ne connaît que cinq sujets et ne sait pas discuter d'autre chose. Quand un avis parle de deux problèmes, l'un ou l'autre est compté comme juste. Au troisième message incompris, il passe la main.</p></div>
+  <div><h3>Le code</h3><p>Programme complet, avec ses tests. Je l'ai réalisé en 2026 avec l'aide de Claude.</p><p>Python, scikit-learn, JavaScript, pytest</p><a class="bouton sombre" href="https://github.com/daguima2296/daguima2296.github.io/tree/main/code/assistant-client">Voir le code</a></div></div>
+</section></div>
+<div class="voisins"><a href="../#projets">Tous les projets</a><a href="usage-rapports.html">Projet suivant&nbsp;: Quels rapports sont vraiment consultés&nbsp;?</a></div>
+<section class="bloc contact" id="contact">
+  <h2>Un projet, une mission&nbsp;? Parlons-en.</h2>
+  <p><a href="https://www.linkedin.com/in/daguima/">Écrire sur LinkedIn</a><a href="https://github.com/daguima2296">Voir mon GitHub</a></p>
+</section>
+</main>
+<script src="../assets/outils.js"></script>
+<script src="../assets/donnees/assistant-client.js"></script>
+<script src="../assets/assistant-client.js"></script>
+</body>
+</html>

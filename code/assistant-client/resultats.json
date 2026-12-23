@@ -1,0 +1,108 @@
+{
+ "regles_seules": {
+  "n": 125,
+  "repond": 89,
+  "juste": 83,
+  "juste_strict": 68,
+  "hors": 25,
+  "hors_prudent": 18
+ },
+ "modele": {
+  "n": 125,
+  "repond": 104,
+  "juste": 97,
+  "juste_strict": 78,
+  "hors": 25,
+  "hors_prudent": 17
+ },
+ "sans_seuil": {
+  "n": 125,
+  "repond": 125,
+  "juste": 107,
+  "juste_strict": 87,
+  "hors": 25,
+  "hors_prudent": 0
+ },
+ "sans_correction": {
+  "n": 125,
+  "repond": 104,
+  "juste": 97,
+  "juste_strict": 77,
+  "hors": 25,
+  "hors_prudent": 16
+ },
+ "seuils": [
+  [
+   0.3,
+   {
+    "n": 125,
+    "repond": 123,
+    "juste": 106,
+    "juste_strict": 86,
+    "hors": 25,
+    "hors_prudent": 7
+   }
+  ],
+  [
+   0.4,
+   {
+    "n": 125,
+    "repond": 113,
+    "juste": 104,
+    "juste_strict": 84,
+    "hors": 25,
+    "hors_prudent": 13
+   }
+  ],
+  [
+   0.5,
+   {
+    "n": 125,
+    "repond": 104,
+    "juste": 97,
+    "juste_strict": 78,
+    "hors": 25,
+    "hors_prudent": 17
+   }
+  ],
+  [
+   0.6,
+   {
+    "n": 125,
+    "repond": 96,
+    "juste": 91,
+    "juste_strict": 73,
+    "hors": 25,
+    "hors_prudent": 17
+   }
+  ],
+  [
+   0.7,
+   {
+    "n": 125,
+    "repond": 83,
+    "juste": 79,
+    "juste_strict": 65,
+    "hors": 25,
+    "hors_prudent": 17
+   }
+  ]
+ ],
+ "chat": {
+  "n": 50,
+  "repond": 39,
+  "juste": 37,
+  "juste_strict": 37,
+  "hors": 10,
+  "hors_prudent": 9
+ },
+ "conversations": {
+  "conversations": 5000,
+  "messages": 50000,
+  "actions": 249,
+  "transferts": 4633,
+  "violations": [
+   0
+  ]
+ }
+}

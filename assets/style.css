@@ -236,3 +236,23 @@ input[type="search"]:focus-visible { outline: 3px solid #0f6fb8; outline-offset:
 @media (max-width: 820px) { .radar li { grid-template-columns: 1fr auto; } .radar div { grid-column: 1 / -1; } }
 .tuile .vrai { display: inline-block; margin-top: 12px; padding: 5px 10px; background: #0f5f9e; color: #fff; font-weight: 700; font-size: .95rem; }
 .entre { margin-top: 90px; }
+
+/* Assistant client */
+.chat { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); }
+.chat h3 { margin-top: 0; } .chat .lecture h3 + * { margin-bottom: 30px; }
+.fil { height: 440px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 20px; background: var(--ciel); overscroll-behavior: contain; }
+.fil:focus-visible { outline: 3px solid #0f6fb8; outline-offset: 3px; }
+.bulle { max-width: min(85%, 46ch); padding: 11px 16px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.bulle.robot { align-self: flex-start; background: #fff; border-radius: 4px 18px 18px 18px; } .bulle.client { align-self: flex-end; background: var(--vin); color: var(--rose); border-radius: 18px 4px 18px 18px; }
+.bulle.client + .robot, .bulle.robot + .client { margin-top: 8px; } .fil > :first-child { margin-top: auto; }
+.chat .exemples { min-height: 44px; } .chat .exemples button { min-height: 44px; }
+#ecrire { display: flex; margin-top: 14px; } #ecrire input { flex: 1; min-width: 0; min-height: 54px; padding: 10px 16px; border: 2px solid var(--vin); border-radius: 0; background: #fff; color: var(--vin); font: 500 1.1rem "Mona Sans Variable", system-ui, sans-serif; }
+#ecrire input:focus-visible { outline: 3px solid #0f6fb8; outline-offset: 3px; } #ecrire .bouton { margin: 0; padding: 10px 22px; }
+.lien { margin-top: 14px; padding: 8px 0; border: 0; background: none; color: var(--vin); font: 600 1rem "Mona Sans Variable", system-ui, sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.lecture .barres { gap: 10px; } .lecture .barres .nom { margin-bottom: 4px; font-size: 1rem; } .lecture .piste { height: 10px; background: #e4edf3; } .lecture .piste i { background: #8ba6b6; transition: width .25s; } .lecture .sur i { background: #0f6fb8; }
+.lecture mark { background: #ffd9cc; color: inherit; padding: 1px 3px; } .lecture .dossier { padding-left: 1.1em; } #regle { font-weight: 700; min-height: 3.1em; } #mots-lus { min-height: 1.6em; overflow-wrap: anywhere; }
+.commandes { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 32px; }
+.commandes li { display: grid; grid-template-columns: 78px 1fr; gap: 0 16px; align-items: center; padding: 12px 0; border-top: 1px solid #dbe5ec; } .commandes button { grid-row: span 2; min-height: 44px; padding: 8px 14px; border: 0; background: #c3dae7; color: var(--vin); font: 700 1.05rem "Mona Sans Variable", system-ui, sans-serif; cursor: pointer; } .commandes button:hover { background: #a9cadb; }
+.commandes span { font-weight: 600; } .commandes small { font-size: 1rem; color: var(--prune); }
+@media (max-width: 820px) { .chat { grid-template-columns: minmax(0, 1fr); } .fil { height: 400px; padding: 14px; } }
+@media (prefers-reduced-motion: reduce) { .lecture .piste i { transition: none; } }

@@ -6,6 +6,7 @@
   const FORMES = {
     avis: [V, o => [11994, 1379, 2088, 5972, 20049].forEach((n, k) => colonne(o, .1 + k * .165, .135, n / 20049 * .74, [R, O, C, P, B][k], n / 14 | 0))],
     usage: [B, o => { for (let k = 0; k < 42; k++) { const h = .76 * Math.exp(-k / 11); colonne(o, .08 + k * .02, .015, h, k < 13 ? V : W, 10 + h * 190 | 0); } }],
+    assistant: [B, o => { [[.1, .14, .46, .13, W], [.44, .34, .46, .11, V], [.1, .52, .54, .18, W], [.64, .77, .26, .1, V]].forEach(([x, y, l, h, c]) => { for (let i = 0; i < l * h * 9500; i++) o.push([x + alea() * l, y + alea() * h, c]); }); }],
     contrats: ["#6b2340", o => { for (let l = 0; l < 9; l++) { const a = .08 + alea() * .3, b = a + .22 + alea() * .32; for (let i = 0; i < 170; i++) o.push([a + alea() * (b - a), .13 + l * .085 + alea() * .03, C]); for (let i = 0; i < 40; i++) o.push([b + alea() * .03, .13 + l * .085 + alea() * .03, l % 3 ? P : R]); } }],
     fraude: [P, o => { for (let i = 0; i < 1500; i++) o.push([.45 + norm() * .2, .55 + norm() * .2, V]); for (const [x, y] of [[.82, .2], [.88, .3], [.78, .14]]) for (let i = 0; i < 55; i++) { const a = alea() * 6.28, r = Math.sqrt(alea()) * .022; o.push([x + Math.cos(a) * r, y + Math.sin(a) * r * 1.6, R]); } }],
     resiliation: [R, o => { for (let i = 0; i < 2300; i++) { const x = alea(), y = .16 + .5 * (1 - Math.exp(-x * 2.1)); const h = .88 - y; o.push([.08 + x * .84, .88 - alea() * h, V]); if (i % 7 === 0) o.push([.08 + x * .84, .14 + alea() * (y - .16), W]); } }],
