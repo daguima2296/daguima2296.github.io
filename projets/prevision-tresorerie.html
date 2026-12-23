@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anticiper la trésorerie et les crédits | Daniela</title>
-<meta name="description" content="Des prévisions sur séries temporelles pour voir venir les volumes d'activité.">
+<meta name="description" content="Des prévisions en mission, puis la vraie caisse des États-Unis, prévue jour par jour.">
 <meta name="theme-color" content="#2e0619">
 <link rel="preload" href="../assets/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
@@ -19,13 +19,13 @@
 <div class="ouverture">
   <a class="retour" href="../#projets">Tous les projets</a>
   <h1>Anticiper la trésorerie et les crédits</h1>
-  <div><p class="fort">Des prévisions sur séries temporelles pour voir venir les volumes d'activité.</p><p class="quand">Banque, décembre 2024 à juin 2025</p><p class="quand">Python, SQL Developer, Alteryx</p></div>
+  <div><p class="fort">Des prévisions en mission, puis la vraie caisse des États-Unis, prévue jour par jour.</p><p class="quand">Banque, décembre 2024 à juin 2025</p><p class="quand">Python, SQL Developer, Alteryx</p></div>
 </div>
 <div class="clair"><section class="bloc" id="demo">
-  <h2>Presque deux fois moins d'erreur qu'avec le mois dernier</h2>
-  <p class="fort chapeau">Faites défiler dix-huit mois de prévisions. Chacune a été faite sans connaître la suite, sur 21 jours ouvrés.</p>
-  <div class="bord"><div class="filtres" id="modeles" role="group" aria-label="Choisir un modèle"></div><div class="reglages"><label for="mois">Période <output id="mois-lu" for="mois"></output><input type="range" id="mois" min="0" max="18" step="1" value="9"></label></div><div class="kpi" aria-live="polite"></div><h3>Flux net quotidien, en millions d'euros</h3><svg id="courbe" class="fixe" role="img" aria-label="Flux prévus, marge et flux réels sur 21 jours ouvrés"></svg><p class="cle"><span><i style="background:#0f6fb8"></i>Prévu</span><span><i style="background:#c5e3fb"></i>Marge à 90&nbsp;%</span><span><i style="background:#2e0619"></i>Réel</span><span><i style="background:#ff4b3e"></i>Réel hors marge</span></p></div>
-  <p class="legende">Données entièrement fictives, générées pour ce projet.</p>
+  <h2>Prévoir la caisse des États-Unis, jour par jour</h2>
+  <p class="fort chapeau">Chaque jour, le Trésor américain publie ce qui entre et ce qui sort de son compte. Faites défiler les prévisions&nbsp;: chacune a été faite sans connaître la suite.</p>
+  <div class="bord"><div class="filtres" id="modeles" role="group" aria-label="Choisir un modèle"></div><div class="reglages"><label for="mois">Période de 21 jours ouvrés <output id="mois-lu" for="mois"></output><input type="range" id="mois" min="0" max="20" step="1" value="10"></label></div><div class="kpi" aria-live="polite"></div><h3>Entrées moins sorties, en milliards de dollars</h3><svg id="courbe" class="fixe" role="img" aria-label="Flux prévus, marge et flux réels sur 21 jours ouvrés"></svg><p class="cle"><span><i style="background:#0f6fb8"></i>Prévu</span><span><i style="background:#cfeaff"></i>Marge à 90&nbsp;%</span><span><i style="background:#2e0619"></i>Réel</span><span><i style="background:#ff4b3e"></i>Réel hors marge</span></p><h3>Ce que pèsent les grands rendez-vous</h3><p class="aide">Solde moyen de la journée, depuis avril 2022.</p><svg id="echeances" class="fixe" role="img" aria-label="Solde moyen des jours de grandes échéances"></svg></div>
+  <p class="legende">Données réelles&nbsp;: <a href="https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/operating-cash-balance">Daily Treasury Statement</a>, département du Trésor des États-Unis, du 18 avril 2022 au 21 décembre 2026. Montants en milliards de dollars.</p>
 </section></div>
 <section class="bloc mission"><h2>La mission d'origine</h2><div class="recit">
   <div><h3>Le besoin</h3><p>Une banque régionale voulait anticiper ses volumes de crédits immobiliers et sa trésorerie.</p></div>
@@ -34,8 +34,8 @@
 </div></section>
 <div class="clair"><section class="bloc" id="methode">
   <h2>Comment fonctionne cette version</h2>
-  <ul class="methode"><li><h3>Compter en jours ouvrés</h3><p>Les salaires tombent deux jours ouvrés avant la fin du mois, pas le 29. Le programme calcule donc le calendrier bancaire français, jusqu'à la date de Pâques.</p></li><li><h3>Rejouer le passé</h3><p>À chaque période, les modèles réapprennent avec le passé seulement, puis prévoient 21 jours. L'erreur affichée est celle qu'on aurait vraiment subie.</p></li><li><h3>Donner une marge honnête</h3><p>La marge vient des erreurs déjà commises, sans supposer une loi normale. Elle vise 90&nbsp;% des jours, et en contient 92&nbsp;%.</p></li><li><h3>Vérifier que l'écart est réel</h3><p>Un test de Diebold-Mariano confirme que l'avance sur la référence ne vient pas du hasard. Ici, la régression bat aussi le gradient boosting.</p></li></ul>
-  <div class="limites"><div><h3>Ce qu'il faut garder en tête</h3><p>Les flux sont fictifs et leur calendrier est régulier. Une vraie trésorerie réserve plus de surprises.</p><p>Les chocs isolés restent imprévisibles&nbsp;: ce sont les points rouges. La marge les signale, elle ne les évite pas.</p></div>
+  <ul class="methode"><li><h3>Contrôler les comptes d'abord</h3><p>Sur les 1&nbsp;172 jours, le programme vérifie que le solde du matin plus les mouvements donne le solde du soir, et qu'on le retrouve le lendemain. Aucun écart.</p></li><li><h3>Écrire l'échéancier de l'État</h3><p>Retraites, coupons des emprunts, acomptes d'impôt&nbsp;: les dates sont connues d'avance, mais se décalent si elles tombent un week-end ou un jour férié. Le calendrier du programme retrouve exactement les jours publiés.</p></li><li><h3>Se méfier du bon sens</h3><p>Reprendre le même jour du mois dernier semble logique. Sur ces données, c'est pire que de prévoir la moyenne, avec 46&nbsp;% d'erreur en plus.</p></li><li><h3>Rejouer le passé</h3><p>Depuis janvier 2024, chaque modèle réapprend puis prévoit 21 jours. L'échéancier réduit l'erreur d'un tiers, et un test de Diebold-Mariano écarte le hasard.</p></li></ul>
+  <div class="limites"><div><h3>Ce qu'il faut garder en tête</h3><p>L'erreur reste forte, 17 milliards de dollars par jour en moyenne&nbsp;: le modèle ne connaît pas le montant des prochains emprunts, que le Trésor annonce pourtant à l'avance. Ce serait la première amélioration.</p><p>Pour le solde total au bout de 21 jours, le gradient boosting fait un peu mieux. Le bon modèle dépend de la question.</p></div>
   <div><h3>Le code</h3><p>Programme complet, avec ses tests. Je l'ai réalisé en 2026 avec l'aide de Claude, sans aucun code ni donnée de la mission.</p><p>Python, scikit-learn, pandas, pytest</p><a class="bouton sombre" href="https://github.com/daguima2296/daguima2296.github.io/tree/main/code/prevision-tresorerie">Voir le code</a></div></div>
 </section></div>
 <div class="voisins"><a href="../#projets">Tous les projets</a><a href="parcours-clients.html">Projet suivant&nbsp;: Suivre les parcours clients</a></div>
