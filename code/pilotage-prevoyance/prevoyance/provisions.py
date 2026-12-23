@@ -56,7 +56,7 @@ def chain_ladder(t: pd.DataFrame) -> ChainLadder:
     for k in range(n - 2):
         p = c[:n - k - 1, k]
         s2[k] = (p * (c[:n - k - 1, k + 1] / p - f[k]) ** 2).sum() / (n - k - 2)
-    s2[-1] = min(s2[-2] ** 2 / s2[-3], s2[-3], s2[-2])
+    s2[-1] = min(s2[-2] ** 2 / s2[-3], s2[-3], s2[-2]) if s2[-3] > 0 else 0.0
     mse = np.zeros(n)
     for i in range(1, n):
         mse[i] = r[i, -1] ** 2 * sum(s2[k] / f[k] ** 2 * (1 / r[i, k] + 1 / c[:n - k - 1, k].sum()) for k in range(n - 1 - i, n - 1))

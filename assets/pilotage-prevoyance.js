@@ -1,15 +1,24 @@
 (() => {
-  const D = DONNEES, n = D.annees.length; let estime = true, q = 75, cible = 80;
-  function triangle() { const max = Math.max(...D.complet.flat());
-    $("#triangle").innerHTML = `<thead><tr><th scope="col">Année</th>${D.annees.map((_, k) => `<th scope="col">${k + 1}</th>`).join("")}</tr></thead><tbody>` + D.annees.map((a, i) => `<tr><th scope="row">${a}</th>` + D.complet[i].map((v, k) => { const vu = i + k < n; return `<td class="${vu ? "" : "futur"}" style="background:${vu ? `rgba(15,111,184,${.12 + .5 * v / max})` : estime ? "#ffe3d6" : "transparent"}">${vu || estime ? nf(v, 1) : ""}</td>`; }).join("") + "</tr>").join("") + "</tbody>"; }
-  choix("#vues", ["Payé et estimé", "Seulement payé"], i => { estime = !i; triangle(); }); triangle();
-  const h = graphique("#histo", 260, (l, H) => { const { n: c, bornes: b } = D.histo, m = Math.max(...c), x = v => 10 + (v - b[0]) / (b.at(-1) - b[0]) * (l - 20), s = D.quantiles[q * 2];
-    return c.map((v, i) => rect(x(b[i]) + 1, 212 - v / m * 190, x(b[i + 1]) - x(b[i]) - 2, v / m * 190, b[i] < s ? "#0f6fb8" : "#c3dae7")).join("") + `<line x1="${x(s)}" x2="${x(s)}" y1="6" y2="214" stroke="#ff4b3e" stroke-width="3"/>` + [b[0], (b[0] + b.at(-1)) / 2, b.at(-1)].map((v, i) => texte(x(v), 238, nf(v, 1) + " M€", ["start", "middle", "end"][i])).join(""); });
-  const S = [...D.segments].sort((a, b) => b.sp_credible - a.sp_credible);
-  const g = graphique("#segments", S.length * 44 + 30, (l, H) => { const p = l < 600, d = p ? 0 : 250, pas = p ? 62 : 44, x = v => d + v / 1.15 * (l - d - 110);
-    return `<line x1="${x(cible / 100)}" x2="${x(cible / 100)}" y1="0" y2="${H - 22}" stroke="#2e0619" stroke-width="2"/>` + S.map((s, i) => { const y = i * (S.length * 44 / S.length), e = s.sp_credible, up = Math.max(e / (cible / 100) - 1, 0), nom = s.secteur + ", " + s.taille.toLowerCase(); return (p ? texte(0, y + 14, nom, "start", 'class="petit2"') : texte(0, y + 25, nom)) + rect(x(0), p ? y + 19 : y + 6, x(e) - x(0), p ? 15 : 27, up ? "#c8322b" : "#0f6fb8") + texte(x(e) < x(cible / 100) && x(e) > x(cible / 100) - 52 ? x(cible / 100) + 8 : x(e) + 8, p ? y + 32 : y + 25, pct(e) + (up ? `, +${nf(up * 100)} %` : "")); }).join("") + texte(x(cible / 100), H - 4, "cible " + cible + " %", "middle"); });
-  function maj() { const s = D.quantiles[q * 2], t = S.filter(s => s.sp_credible > cible / 100);
-    kpis([[nf(D.total, 1) + " M€", "à payer, meilleure estimation"], [nf(s, 1) + " M€", `pour être suffisant ${nf(q, q % 1 ? 1 : 0)} fois sur 100`], ["± " + nf(D.mack, 1) + " M€", "d'incertitude (erreur de Mack)"], [`${t.length} sur 12`, "segments au-dessus de la cible"]]);
-    $("#q-lu").textContent = nf(q, q % 1 ? 1 : 0) + " %"; $("#cible-lu").textContent = cible + " %"; h(); g(); }
-  $("#q").oninput = e => { q = +e.target.value; maj(); }; $("#cible").oninput = e => { cible = +e.target.value; maj(); }; maj();
+  const D = DONNEES, B = Object.keys(D.branches), n = 10; let b = B[0], a = D.assureurs.find(x => x.b === B[0]), an = 2007;
+  const M = v => (Math.abs(v) >= 100 ? nf(v) : nf(v, 1)) + " M$", liste = () => D.assureurs.filter(x => x.b === b);
+  const jauge = graphique("#jauge", 150, l => { const h = an === 2016, tout = [...a.l, a.reel], e = Math.max(...tout) - Math.min(...tout), lo = Math.max(0, Math.min(...tout) - e * .45), hi = Math.max(...tout) + e * .45, x = v => 12 + (v - lo) / (hi - lo) * (l - 24);
+    const barre = (m, y, c, t) => rect(x(m[0]), y, x(m[1]) - x(m[0]), 22, c) + texte(x(m[0]) > l * .5 ? x(m[0]) - 8 : x(m[1]) + 8, y + 16, t, x(m[0]) > l * .5 ? "end" : "start");
+    return barre(a.m, 14, "#d9703f", "Marge classique") + barre(a.l, 52, "#3fb0ff", "Marge élargie") + `<line x1="${x(a.cl)}" x2="${x(a.cl)}" y1="8" y2="80" stroke="#2e0619" stroke-width="3"/>` +
+      (h ? `<circle cx="${x(a.reel)}" cy="101" r="9" fill="#2e0619"/><line x1="${x(a.reel)}" x2="${x(a.reel)}" y1="8" y2="96" stroke="#2e0619" stroke-dasharray="3 5" stroke-width="2"/>` : "") + texte(12, 144, M(lo)) + texte(l - 12, 144, M(hi), "end"); });
+  function maj() {
+    const fini = an === 2016, ok = a.reel >= a.m[0] && a.reel <= a.m[1], ok2 = a.reel >= a.l[0] && a.reel <= a.l[1];
+    const vu = (i, j) => 1998 + i + j <= an; let paye = 0; for (let i = 0; i < n; i++) paye += a.vrai[i][Math.min(9, an - 1998 - i)] - a.vrai[i][9 - i];
+    $("#annee-lu").textContent = an; $("#nom").textContent = a.nom;
+    kpis([[M(a.cl), "estimés fin 2007"], [M(paye), fini ? "réellement payés jusqu'en 2016" : `payés à fin ${an}`], [fini ? (a.cl > a.reel ? "+" : "−") + pct(Math.abs(a.cl / a.reel - 1)) : "?", "d'écart entre estimé et réel"], [fini ? (ok ? "Dans la marge" : ok2 ? "Seulement élargie" : "Hors marge") : "?", "réponse en 2016"]]);
+    $("#triangle").innerHTML = `<thead><tr><th scope="col">Année</th>${Array.from({ length: n }, (_, k) => `<th scope="col">${k + 1}</th>`).join("")}</tr></thead><tbody>` + a.vrai.map((l, i) => `<tr><th scope="row">${1998 + i}</th>` + l.map((v, j) => {
+      const connu = i + j < n, r = vu(i, j), e = a.est[i][j], q = v ? e / v - 1 : 0, d = Math.max(...a.vrai.flat()) >= 100 ? 0 : 1;
+      return connu ? `<td style="background:rgba(15,111,184,.25)">${nf(v, d)}</td>` : r ? `<td style="background:${Math.abs(q) < .05 ? "#cfe9d6" : "#ffc2b8"}">${nf(v, d)}</td>` : `<td class="futur" style="background:#ffeede">${nf(e, d)}</td>`; }).join("") + "</tr>").join("") + "</tbody>"; jauge();
+  }
+  const s = $("#assureur"), remplir = () => { s.innerHTML = liste().map((x, i) => `<option value="${i}">${x.nom}</option>`).join(""); const k = Math.max(0, liste().findIndex(x => x.reel > x.m[1])); a = liste()[k]; s.value = k; };
+  s.onchange = () => { a = liste()[+s.value]; maj(); }; $("#annee").oninput = e => { an = +e.target.value; maj(); };
+  const h = graphique("#ecarts", 250, l => { const t = D.bilan[b].hist, m = Math.max(...t), p = (l - 20) / 12, x = z => 10 + (z + 6) * p, k = 1.645;
+    return rect(x(-k * D.k), 0, 2 * k * D.k * p, 200, "#e3f2fd") + rect(x(-k), 0, 2 * k * p, 200, "#fbdcca") + t.map((v, i) => rect(10 + i * p + 2, 200 - v / m * 170, p - 4, v / m * 170, "#0f6fb8") + (v ? texte(10 + (i + .5) * p, 194 - v / m * 170, v, "middle") : "")).join("") + texte(10, 226, "payé moins que prévu") + texte(l - 10, 226, "payé plus", "end"); });
+  function branche(i) { b = B[i]; remplir(); const r = D.bilan[b]; maj(); h();
+    $("#bilan").innerHTML = `Sur ${r.n} assureurs, la marge classique contient la réalité <b>${pct(r.couv)}</b> du temps, au lieu de 90&nbsp;%. Élargie, elle atteint <b>${pct(r.couv_large)}</b>.`; }
+  choix("#branches", B.map(x => D.branches[x]), branche); branche(0);
 })();

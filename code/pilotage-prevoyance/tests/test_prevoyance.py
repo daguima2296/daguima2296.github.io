@@ -3,7 +3,6 @@ import pandas as pd
 import pytest
 
 from prevoyance.provisions import bootstrap, bornhuetter_ferguson, chain_ladder
-from prevoyance.rentabilite import hausse_necessaire
 
 # Triangle de Taylor et Ashe, celui de l'article de Mack (1993) : provision publiée 18 681 milliers, erreur 2 447
 TAYLOR_ASHE = [
@@ -40,6 +39,3 @@ def test_annee_la_plus_ancienne_sans_provision(t):
     assert chain_ladder(t).provisions[0] == 0
     assert bornhuetter_ferguson(t, np.full(10, 1e6), .8)[0] == pytest.approx(0)
 
-
-def test_hausse():
-    assert hausse_necessaire(.88, .8) == pytest.approx(.1) and hausse_necessaire(.7, .8) == 0

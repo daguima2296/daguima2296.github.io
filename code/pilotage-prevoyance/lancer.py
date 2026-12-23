@@ -3,31 +3,36 @@ from pathlib import Path
 
 import numpy as np
 
-from prevoyance.generer import ANNEES, generer
-from prevoyance.provisions import bootstrap, bornhuetter_ferguson, chain_ladder, triangle
-from prevoyance.rentabilite import credibilite, hausse_necessaire, sp_par_segment
+from prevoyance.reel import BRANCHES, N, VISIBLE, Z90, charger, couverture, elargissement, etudier, intervalle_couverture, reparer_primes
 
-contrats, paiements = generer()
-t = triangle(paiements)
-cl = chain_ladder(t)
-primes = contrats.groupby("annee").prime.sum().loc[ANNEES].to_numpy(float)
-sp = cl.complet[:, -1] / primes
-bf = bornhuetter_ferguson(t, primes, float(sp[-5:-1].mean()))
-boot = bootstrap(t)
-print(f"{paiements.sinistre_id.nunique():,} sinistres | facteurs {cl.facteurs.round(3)}")
-print(f"Provision Chain Ladder {cl.total/1e6:.1f} M€, erreur de Mack {cl.erreur_totale/1e6:.2f} M€ ({cl.erreur_totale/cl.total:.1%}) | Bornhuetter-Ferguson {bf.sum()/1e6:.1f} M€")
-print(f"Bootstrap : moyenne {boot.mean()/1e6:.1f}, écart-type {boot.std()/1e6:.2f}, 99,5 % {np.percentile(boot, 99.5)/1e6:.1f} M€")
-seg = sp_par_segment(contrats, paiements, [2023, 2024, 2025])
-nb = paiements[paiements.survenance >= 2023].groupby(["secteur", "taille"]).sinistre_id.nunique()
-seg["sinistres"] = [int(nb[(a, b)]) for a, b in zip(seg.secteur, seg.taille)]
-seg["sp_credible"] = credibilite(seg, seg.sinistres)
-seg["hausse"] = [hausse_necessaire(s, .80) for s in seg.sp_credible]
-print(seg.round(3).to_string(index=False))
-q = np.percentile(boot, np.arange(0, 100.5, .5))
-h, b = np.histogram(boot, 40)
-Path("resultats.json").write_text(json.dumps({
-    "annees": ANNEES, "triangle": [[None if np.isnan(v) else round(v / 1e6, 3) for v in l] for l in t.to_numpy()], "complet": (cl.complet / 1e6).round(3).tolist(),
-    "facteurs": cl.facteurs.round(4).tolist(), "provisions": (cl.provisions / 1e6).round(2).tolist(), "erreurs": (cl.erreurs / 1e6).round(2).tolist(),
-    "total": round(cl.total / 1e6, 2), "mack": round(cl.erreur_totale / 1e6, 2), "bf": round(float(bf.sum()) / 1e6, 2), "quantiles": (q / 1e6).round(2).tolist(),
-    "histo": {"n": h.tolist(), "bornes": (b / 1e6).round(2).tolist()}, "sp_annees": sp.round(3).tolist(),
-    "segments": seg.round(4).to_dict("records")}, ensure_ascii=False), encoding="utf-8")
+avant, _, _ = etudier(charger("1988-1997"))
+brut = charger("1998-2007")
+r, rejets, reparees = etudier(brut)
+k = elargissement(avant)
+print(f"1988-1997 : {len(avant)} portefeuilles, couverture {couverture(avant):.0%}, élargissement x{k:.2f}")
+print(f"1998-2007 : {len(r)} portefeuilles gardés, {sum(rejets.values())} écartés {dict(rejets)}, {reparees} avec une prime réparée")
+print(f"Marge à 90 % : {couverture(r):.0%} {intervalle_couverture(r)} -> {couverture(r, k):.0%} {intervalle_couverture(r, k)} une fois élargie")
+bilan = {}
+for b, g in [("tous", r), *r.groupby("branche")]:
+    e = lambda c, v="reel": float(g[c].sum() / g[v].sum() - 1)
+    a = lambda c: float(((g[c] - g.reel).abs() / g.reel.abs()).median())
+    bilan[b] = {"n": len(g), "couv": round(couverture(g), 3), "couv_large": round(couverture(g, k), 3), "ic": [round(v, 3) for v in intervalle_couverture(g)], "cl": round(e("chain_ladder"), 3), "cc": round(e("cape_cod"), 3),
+                "assureur": round(e("assureur", "assureur_reel"), 3), "med_cl": round(a("chain_ladder"), 3), "med_cc": round(a("cape_cod"), 3), "hist": np.histogram(np.clip(g.z, -5.99, 5.99), np.arange(-6, 6.5, 1))[0].tolist()}
+    print(b, bilan[b])
+
+# Pour le site : les vingt plus gros portefeuilles de chaque branche
+gros = r.sort_values("prime", ascending=False).groupby("branche").head(20)
+assureurs = []
+for l in gros.itertuples():
+    g = brut[(brut.branche == l.branche) & (brut.code == l.code)]
+    p = g.pivot(index="annee", columns="dev", values="paye").to_numpy(float) / 1000
+    prime, _ = reparer_primes(g[g.dev == 1].sort_values("annee").prime.to_numpy())
+    f = [p[:N - j - 1, j + 1].sum() / p[:N - j - 1, j].sum() for j in range(N - 1)]
+    est = np.where(VISIBLE, p, 0.0)
+    for i in range(1, N):
+        for j in range(N - i, N):
+            est[i, j] = est[i, j - 1] * f[j - 1]
+    borne = lambda q, x: round(float(np.exp(l.mu + q * Z90 * l.s * x) - l.verse) / 1000, 2)
+    arr = lambda t: [[float(f"{v:.4g}") for v in ligne] for ligne in t]
+    assureurs.append({"b": l.branche, "nom": l.nom, "reel": round(l.reel / 1000, 2), "cl": round(l.chain_ladder / 1000, 2), "cc": round(l.cape_cod / 1000, 2), "m": [borne(-1, 1), borne(1, 1)], "l": [borne(-1, k), borne(1, k)], "vrai": arr(p), "est": arr(est)})
+Path("resultats.json").write_text(json.dumps({"branches": BRANCHES, "k": round(k, 2), "n_avant": len(avant), "couv_avant": round(couverture(avant), 3), "rejets": dict(rejets), "reparees": reparees, "bilan": bilan, "assureurs": assureurs}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
