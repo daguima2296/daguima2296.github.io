@@ -71,7 +71,7 @@
       }
       return z;
     }
-    return function (texte) {
+    function lireMots(texte) {
       const t = texte.normalize("NFC"), tout = lire(t, false); let p = tout.probas["1"]; const fige = zonesDe("toujours", nu(t))[0];
       if (fige) return { satisfait: Math.min(p, .05), ironie: true, reste: null, compliments: [fige.slice(0, 2)], lecture: tout, t };
       const niee = new RegExp(indices.niee), n = nu(t), expr = (k, niees = false) => zonesDe(k, n).filter(([a]) => niee.test(n.slice(0, a)) === niees).map(z => z.slice(0, 2));
@@ -83,6 +83,12 @@
       const zones = compliments(t), ecartees = expr("insulte", true); if (ecartees.length && !zones.length) p = Math.max(p, lire(sans(ecartees), false).probas["1"]); let reste = t; [...zones].reverse().forEach(([a, b]) => { reste = reste.slice(0, a) + " " + reste.slice(b); });
       const q = zones.length && reste.trim().split(/\s+/).length > 1 ? lire(reste, false).probas["1"] : null, ironie = q !== null && q < SEUIL;
       return { satisfait: ironie ? Math.min(p, q) : p, ironie, reste: q, compliments: zones, lecture: tout, t, texteReste: reste.replace(/\s+/g, " ").replace(/^[\s,.!?;:]+/, "").trim() };
+    }
+    return function (texte) { // les mots, puis les smileys
+      const r = lireMots(texte), [fache, triste, joyeux] = ["fache", "triste", "joyeux"].map(k => zonesDe("smiley_" + k, r.t).map(z => z.slice(0, 2))), p = r.satisfait;
+      if (fache.length) return { ...r, satisfait: Math.min(p, .05), ironie: r.ironie || p > .5, smileys: [...fache, ...triste].sort((a, b) => a[0] - b[0]), humeur: "fache" };
+      if (triste.length || (joyeux.length && !r.ironie && !r.insultes)) { const c = p / Math.max(1 - p, 1e-9) * (triste.length ? .2 : 5); return { ...r, satisfait: c / (1 + c), smileys: triste.length ? triste : joyeux, humeur: triste.length ? "triste" : "joyeux" }; }
+      return r;
     };
   }
   hors.creerIronie = creerIronie;
@@ -96,5 +102,8 @@ const SATISFACTION = {"vecteurs":{"dim":100,"amorti":0.15,"mots":"aa aaron aband
  "toujours": "\\bmerci pour (?:rien|que dalle)\\b|\\bca vous fait rire\\b|\\bc'est (?:ironique|du second degre)\\b",
  "insulte": "\\b(?:bon(?:ne)?s? a rien|moins que rien|incapables?|incompetent(?:e|s|es)?|guignols?|clowns?|charlots?|branquignols?|rigolos?|tocards?|boulets|nullards?|ringards|ordures|pourris|(?:gros )?(?:nuls|nulles|nazes)|voleurs?|voleuses?|escrocs?|arnaqueurs?|menteurs?|menteuses?|abrutis?|imbeciles?|idiots?|cretins?|debiles?|cons|connards?|minables?|pitoyables?|lamentables?|(?:la )?honte (?:totale|absolue)|bande (?:de |d')\\w+|a la noix|a la ramasse|a cote de la plaque|de pacotille|du grand n'importe quoi|n'importe quoi|foutage de gueule|fout\\w* de (?:moi|nous|ma gueule|la gueule)|moqu\\w* (?:de moi|du monde|de nous|des gens|des clients)|pren\\w* (?:pour|les gens pour) (?:un |une |des )?(?:con|conne|cons|idiote?s?|imbeciles?|pigeons?|billes?|debiles?)|n'arrive a la cheville|brass\\w* du vent|pete\\w* plus haut|aucun respect|comme (?:mes|ses|leurs) pieds|comme un pied|d'une nullite|sans foi ni loi|laisse\\w* a desirer|bon pour la (?:poubelle|casse)|bonn?e?s? a jeter|poudre aux yeux|attrape-?nigauds?|miroir aux alouettes|jet\\w* l'argent par les fenetres|(?:tout )?sauf (?:serieux|professionnels?|competents?|fiables?|rapides?))\\b",
  "faux_negatif": "\\b(?:pas mal(?: du tout)?|une tuerie|une bombe|de la bombe|ca dechire|qui dechire|d'enfer|du tonnerre|mortel|a tomber(?: par terre)?|rien a (?:redire|dire|reprocher|envier)|que du bonheur|au poil|aux petits oignons|nickel(?: chrome)?|les doigts dans le nez|sans (?:accroc|fausse note|pepin|bavure)|on ne peut (?:pas )?(?:rever|faire) mieux|difficile de faire mieux|y a pas mieux|jamais (?:ete )?decue?s?|pas (?:ete )?decue?s?)\\b",
- "niee": "\\b(?:pas|jamais|aucune?s?|ni|sans|contrairement aux|craign\\w+|peur|crain\\w+|croyais|pensais|m'attendais a)\\s+(?:(?:d'|de |des |un |une |a )?(?:\\w+\\s+)?)?$"
+ "niee": "\\b(?:pas|jamais|aucune?s?|ni|sans|contrairement aux|craign\\w+|peur|crain\\w+|croyais|pensais|m'attendais a)\\s+(?:(?:d'|de |des |un |une |a )?(?:\\w+\\s+)?)?$",
+ "smiley_fache": "\\.\\|\\.|>:-?\\(|😡|🤬|😠|👎|🖕|😤|💩|😱",
+ "smiley_triste": ":['’]?-?\\((?!\\w)|=\\((?!\\w)|😢|😞|😒|🙄",
+ "smiley_joyeux": "👍|😊|😍|❤|🥰|😁|👌|😀"
 }};
