@@ -21,11 +21,22 @@
   <h1>Anticiper la trésorerie et les crédits</h1>
   <div><p class="fort">Des prévisions sur séries temporelles pour voir venir les volumes d'activité.</p><p class="quand">Banque, décembre 2024 à juin 2025</p><p class="quand">Python, SQL Developer, Alteryx</p></div>
 </div>
-<canvas class="dessin" data-forme="prevision" aria-hidden="true"></canvas>
-<div class="clair"><section class="bloc recit">
-  <div><h2>Le besoin</h2><p>Une banque régionale voulait anticiper ses volumes de crédits immobiliers et sa trésorerie.</p></div>
-  <div><h2>Mon travail</h2><ul><li>Collecte et préparation de données issues de plusieurs sources</li><li>Modèles de prévision sur séries temporelles</li><li>Documentation des données</li></ul></div>
-  <div><h2>Le résultat</h2><ul><li>Des prévisions sur les crédits immobiliers et la trésorerie</li><li>Une meilleure anticipation des volumes d'activité</li></ul></div>
+<div class="clair"><section class="bloc" id="demo">
+  <h2>Presque deux fois moins d'erreur qu'avec le mois dernier</h2>
+  <p class="fort chapeau">Faites défiler dix-huit mois de prévisions. Chacune a été faite sans connaître la suite, sur 21 jours ouvrés.</p>
+  <div class="bord"><div class="filtres" id="modeles" role="group" aria-label="Choisir un modèle"></div><div class="reglages"><label for="mois">Période <output id="mois-lu" for="mois"></output><input type="range" id="mois" min="0" max="18" step="1" value="9"></label></div><div class="kpi" aria-live="polite"></div><h3>Flux net quotidien, en millions d'euros</h3><svg id="courbe" class="fixe" role="img" aria-label="Flux prévus, marge et flux réels sur 21 jours ouvrés"></svg><p class="cle"><span><i style="background:#0f6fb8"></i>Prévu</span><span><i style="background:#c5e3fb"></i>Marge à 90&nbsp;%</span><span><i style="background:#2e0619"></i>Réel</span><span><i style="background:#ff4b3e"></i>Réel hors marge</span></p></div>
+  <p class="legende">Données entièrement fictives, générées pour ce projet.</p>
+</section></div>
+<section class="bloc mission"><h2>La mission d'origine</h2><div class="recit">
+  <div><h3>Le besoin</h3><p>Une banque régionale voulait anticiper ses volumes de crédits immobiliers et sa trésorerie.</p></div>
+  <div><h3>Mon travail</h3><ul><li>Collecte et préparation de données issues de plusieurs sources</li><li>Modèles de prévision sur séries temporelles</li><li>Documentation des données</li></ul></div>
+  <div><h3>Le résultat</h3><ul><li>Des prévisions sur les crédits immobiliers et la trésorerie</li><li>Une meilleure anticipation des volumes d'activité</li></ul></div>
+</div></section>
+<div class="clair"><section class="bloc" id="methode">
+  <h2>Comment fonctionne cette version</h2>
+  <ul class="methode"><li><h3>Compter en jours ouvrés</h3><p>Les salaires tombent deux jours ouvrés avant la fin du mois, pas le 29. Le programme calcule donc le calendrier bancaire français, jusqu'à la date de Pâques.</p></li><li><h3>Rejouer le passé</h3><p>À chaque période, les modèles réapprennent avec le passé seulement, puis prévoient 21 jours. L'erreur affichée est celle qu'on aurait vraiment subie.</p></li><li><h3>Donner une marge honnête</h3><p>La marge vient des erreurs déjà commises, sans supposer une loi normale. Elle vise 90&nbsp;% des jours, et en contient 92&nbsp;%.</p></li><li><h3>Vérifier que l'écart est réel</h3><p>Un test de Diebold-Mariano confirme que l'avance sur la référence ne vient pas du hasard. Ici, la régression bat aussi le gradient boosting.</p></li></ul>
+  <div class="limites"><div><h3>Ce qu'il faut garder en tête</h3><p>Les flux sont fictifs et leur calendrier est régulier. Une vraie trésorerie réserve plus de surprises.</p><p>Les chocs isolés restent imprévisibles&nbsp;: ce sont les points rouges. La marge les signale, elle ne les évite pas.</p></div>
+  <div><h3>Le code</h3><p>Programme complet, avec ses tests. Je l'ai réalisé en 2026 avec l'aide de Claude, sans aucun code ni donnée de la mission.</p><p>Python, scikit-learn, pandas, pytest</p><a class="bouton sombre" href="https://github.com/daguima2296/daguima2296.github.io/tree/main/code/prevision-tresorerie">Voir le code</a></div></div>
 </section></div>
 <div class="voisins"><a href="../#projets">Tous les projets</a><a href="parcours-clients.html">Projet suivant&nbsp;: Suivre les parcours clients</a></div>
 <section class="bloc contact" id="contact">
@@ -33,6 +44,8 @@
   <p><a href="https://www.linkedin.com/in/daguima/">Écrire sur LinkedIn</a><a href="https://github.com/daguima2296">Voir mon GitHub</a></p>
 </section>
 </main>
-<script src="../assets/points.js"></script>
+<script src="../assets/outils.js"></script>
+<script src="../assets/donnees/prevision-tresorerie.js"></script>
+<script src="../assets/prevision-tresorerie.js"></script>
 </body>
 </html>

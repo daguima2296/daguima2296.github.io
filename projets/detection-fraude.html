@@ -21,11 +21,22 @@
   <h1>Repérer les fraudes aux arrêts maladie</h1>
   <div><p class="fort">Des modèles qui signalent les dossiers inhabituels aux gestionnaires de sinistres.</p><p class="quand">Assurance, juin 2023 à novembre 2024</p><p class="quand">Python, scikit-learn, Keras, SQL, SAS</p></div>
 </div>
-<canvas class="dessin" data-forme="fraude" aria-hidden="true"></canvas>
-<div class="clair"><section class="bloc recit">
-  <div><h2>Le besoin</h2><p>Un assureur voulait mieux repérer les fraudes liées aux arrêts maladie et aider ses gestionnaires de sinistres à décider.</p></div>
-  <div><h2>Mon travail</h2><ul><li>Conception d'algorithmes de détection</li><li>Outil d'aide à la décision pour les gestionnaires</li><li>Échanges réguliers avec les métiers pour rendre les résultats exploitables</li><li>Encadrement de quatre alternants</li></ul></div>
-  <div><h2>Le résultat</h2><ul><li>Des modèles de détection de fraude</li><li>Un outil qui centralise les données de sinistres</li><li>Trois des quatre alternants recrutés en CDI</li></ul></div>
+<div class="clair"><section class="bloc" id="demo">
+  <h2>300 contrôles bien choisis trouvent 170 fraudes</h2>
+  <p class="fort chapeau">Un gestionnaire ne peut pas tout vérifier. Choisissez combien de dossiers contrôler, puis comparez les méthodes.</p>
+  <div class="bord"><div class="filtres" id="methodes" role="group" aria-label="Choisir une méthode"></div><div class="reglages"><label for="k">Dossiers contrôlés en 2025 <output id="k-lu" for="k"></output><input type="range" id="k" min="0" max="1500" step="25" value="300"></label></div><div class="kpi" aria-live="polite"></div><h3>Fraudes trouvées selon le nombre de contrôles</h3><svg id="courbe" class="fixe" role="img" aria-label="Fraudes trouvées par chaque méthode selon le nombre de contrôles"></svg><p class="cle" id="legende"></p><h3>Pourquoi ces dossiers sont signalés</h3><p class="aide">Le gestionnaire voit la raison, pas seulement un score. Le modèle se trompe aussi.</p><ul class="liste" id="cas"></ul></div>
+  <p class="legende">Données entièrement fictives, générées pour ce projet.</p>
+</section></div>
+<section class="bloc mission"><h2>La mission d'origine</h2><div class="recit">
+  <div><h3>Le besoin</h3><p>Un assureur voulait mieux repérer les fraudes liées aux arrêts maladie et aider ses gestionnaires de sinistres à décider.</p></div>
+  <div><h3>Mon travail</h3><ul><li>Conception d'algorithmes de détection</li><li>Outil d'aide à la décision pour les gestionnaires</li><li>Échanges réguliers avec les métiers pour rendre les résultats exploitables</li><li>Encadrement de quatre alternants</li></ul></div>
+  <div><h3>Le résultat</h3><ul><li>Des modèles de détection de fraude</li><li>Un outil qui centralise les données de sinistres</li><li>Trois des quatre alternants recrutés en CDI</li></ul></div>
+</div></section>
+<div class="clair"><section class="bloc" id="methode">
+  <h2>Comment fonctionne cette version</h2>
+  <ul class="methode"><li><h3>Ne jamais utiliser le futur</h3><p>Les 22 variables sont calculées avec ce qui était connu le jour du dépôt. Une fraude n'entre dans l'historique d'un médecin que 60 jours plus tard, après le contrôle. Un test automatique efface le futur et vérifie que rien ne bouge.</p></li><li><h3>Trouver les liens entre dossiers</h3><p>Certains fraudeurs semblent normaux un par un. Le programme relie les assurés par compte bancaire et par médecin, et accepte que des couples partagent un compte.</p></li><li><h3>Comparer avant de compliquer</h3><p>Quatre approches, des règles d'un tableur au gradient boosting, apprennent sur 2023 et 2024, puis sont jugées sur 2025.</p></li><li><h3>Raisonner en euros</h3><p>Les probabilités sont calibrées. Chaque contrôle coûte 45&nbsp;€, et 80&nbsp;% du montant d'une fraude trouvée est récupéré. Ces deux hypothèses se changent en une ligne.</p></li></ul>
+  <div class="limites"><div><h3>Ce qu'il faut garder en tête</h3><p>Les fraudes sont fictives&nbsp;: ces résultats valident la méthode, pas une performance réelle.</p><p>La précision sur 300 contrôles se situe entre 50 et 64&nbsp;%, avec 95&nbsp;% de confiance. Un score ne décide jamais seul&nbsp;: un gestionnaire vérifie.</p></div>
+  <div><h3>Le code</h3><p>Programme complet, avec ses tests. Je l'ai réalisé en 2026 avec l'aide de Claude, sans aucun code ni donnée de la mission.</p><p>Python, scikit-learn, pandas, pytest</p><a class="bouton sombre" href="https://github.com/daguima2296/daguima2296.github.io/tree/main/code/detection-fraude">Voir le code</a></div></div>
 </section></div>
 <div class="voisins"><a href="../#projets">Tous les projets</a><a href="prediction-resiliation.html">Projet suivant&nbsp;: Prévoir les résiliations</a></div>
 <section class="bloc contact" id="contact">
@@ -33,6 +44,8 @@
   <p><a href="https://www.linkedin.com/in/daguima/">Écrire sur LinkedIn</a><a href="https://github.com/daguima2296">Voir mon GitHub</a></p>
 </section>
 </main>
-<script src="../assets/points.js"></script>
+<script src="../assets/outils.js"></script>
+<script src="../assets/donnees/detection-fraude.js"></script>
+<script src="../assets/detection-fraude.js"></script>
 </body>
 </html>

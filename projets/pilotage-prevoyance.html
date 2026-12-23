@@ -21,11 +21,22 @@
   <h1>Piloter un portefeuille d'assurance</h1>
   <div><p class="fort">Des reportings automatisés et des analyses de rentabilité pour la prévoyance.</p><p class="quand">Assurance, 2020 à 2023</p><p class="quand">Qlik Sense, SQL, Python, SAS, VBA</p></div>
 </div>
-<canvas class="dessin" data-forme="prevoyance" aria-hidden="true"></canvas>
-<div class="clair"><section class="bloc recit">
-  <div><h2>Le besoin</h2><p>Les équipes prévoyance d'un assureur avaient besoin d'un suivi fiable de leur activité et de sa rentabilité.</p></div>
-  <div><h2>Mon travail</h2><ul><li>Automatisation des tableaux de bord récurrents</li><li>Dashboards interactifs sous Qlik Sense</li><li>Extraction et nettoyage de données de plusieurs sources</li><li>Analyses de rentabilité et de risque</li><li>Formation des équipes aux bonnes pratiques</li></ul></div>
-  <div><h2>Le résultat</h2><ul><li>Des reportings automatisés pour piloter l'activité</li><li>Des indicateurs pour anticiper les coûts de fraude</li><li>Des bases centralisées et documentées</li></ul></div>
+<div class="clair"><section class="bloc" id="demo">
+  <h2>Combien reste-t-il à payer&nbsp;?</h2>
+  <p class="fort chapeau">Un arrêt de travail se paie sur plusieurs années. L'assureur doit estimer aujourd'hui ce qu'il paiera demain, puis ajuster ses tarifs.</p>
+  <div class="bord"><div class="reglages"><label for="q">Niveau de prudence <output id="q-lu" for="q"></output><input type="range" id="q" min="50" max="99.5" step="0.5" value="75"></label><label for="cible">Sinistres sur primes visé <output id="cible-lu" for="cible"></output><input type="range" id="cible" min="65" max="100" step="1" value="80"></label></div><div class="kpi" aria-live="polite"></div><h3>Paiements cumulés, en millions d'euros</h3><p class="aide">Chaque ligne est une année de sinistres, chaque colonne une année de paiement. En orange, ce qui reste à estimer.</p><div class="filtres" id="vues" role="group" aria-label="Choisir l'affichage"></div><div class="large" tabindex="0" role="region" aria-label="Triangle de paiements, défilement horizontal"><table id="triangle"></table></div><h3>Montant total à provisionner</h3><p class="aide">3&nbsp;000 scénarios simulés. En bleu, ceux que la provision choisie suffit à couvrir.</p><svg id="histo" class="fixe" role="img" aria-label="Répartition des 3 000 scénarios de provision"></svg><h3>Sinistres sur primes par segment, de 2023 à 2025</h3><p class="aide">En rouge, les segments au-dessus de la cible, avec la hausse de tarif nécessaire.</p><svg id="segments" class="fixe" role="img" aria-label="Rapport sinistres sur primes par segment"></svg></div>
+  <p class="legende">Données entièrement fictives, générées pour ce projet.</p>
+</section></div>
+<section class="bloc mission"><h2>La mission d'origine</h2><div class="recit">
+  <div><h3>Le besoin</h3><p>Les équipes prévoyance d'un assureur avaient besoin d'un suivi fiable de leur activité et de sa rentabilité.</p></div>
+  <div><h3>Mon travail</h3><ul><li>Automatisation des tableaux de bord récurrents</li><li>Dashboards interactifs sous Qlik Sense</li><li>Extraction et nettoyage de données de plusieurs sources</li><li>Analyses de rentabilité et de risque</li><li>Formation des équipes aux bonnes pratiques</li></ul></div>
+  <div><h3>Le résultat</h3><ul><li>Des reportings automatisés pour piloter l'activité</li><li>Des indicateurs pour anticiper les coûts de fraude</li><li>Des bases centralisées et documentées</li></ul></div>
+</div></section>
+<div class="clair"><section class="bloc" id="methode">
+  <h2>Comment fonctionne cette version</h2>
+  <ul class="methode"><li><h3>Compléter le triangle</h3><p>La méthode Chain Ladder observe à quelle vitesse les années passées ont été payées et l'applique aux récentes. Une deuxième méthode, Bornhuetter-Ferguson, sert de contrôle.</p></li><li><h3>Mesurer l'incertitude</h3><p>La formule de Mack donne la marge d'erreur, et un bootstrap simule 3&nbsp;000 avenirs possibles. On choisit ensuite son niveau de prudence.</p></li><li><h3>Vérifier avec une étude publiée</h3><p>Un test automatique refait le calcul sur les données de Taylor et Ashe et retrouve la provision et l'erreur publiées par Mack en 1993.</p></li><li><h3>Ne pas surréagir aux petits segments</h3><p>Un segment avec peu de sinistres est rapproché de la moyenne, selon la théorie de la crédibilité. Une mauvaise année ne suffit pas à justifier une hausse.</p></li></ul>
+  <div class="limites"><div><h3>Ce qu'il faut garder en tête</h3><p>Le portefeuille est fictif, avec 53&nbsp;000 sinistres sur dix ans.</p><p>Chain Ladder suppose que le futur ressemble au passé. Un changement de règles ou de gestion fausserait l'estimation.</p></div>
+  <div><h3>Le code</h3><p>Programme complet, avec ses tests. Je l'ai réalisé en 2026 avec l'aide de Claude, sans aucun code ni donnée de la mission.</p><p>Python, NumPy, pandas, pytest</p><a class="bouton sombre" href="https://github.com/daguima2296/daguima2296.github.io/tree/main/code/pilotage-prevoyance">Voir le code</a></div></div>
 </section></div>
 <div class="voisins"><a href="../#projets">Tous les projets</a><a href="verbasatispyzer.html">Projet suivant&nbsp;: Lire 41&nbsp;000 avis clients</a></div>
 <section class="bloc contact" id="contact">
@@ -33,6 +44,8 @@
   <p><a href="https://www.linkedin.com/in/daguima/">Écrire sur LinkedIn</a><a href="https://github.com/daguima2296">Voir mon GitHub</a></p>
 </section>
 </main>
-<script src="../assets/points.js"></script>
+<script src="../assets/outils.js"></script>
+<script src="../assets/donnees/pilotage-prevoyance.js"></script>
+<script src="../assets/pilotage-prevoyance.js"></script>
 </body>
 </html>

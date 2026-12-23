@@ -19,13 +19,24 @@
 <div class="ouverture">
   <a class="retour" href="../#projets">Tous les projets</a>
   <h1>Piloter les contrats grands comptes</h1>
-  <div><p class="fort">Une application web créée de zéro pour suivre les chiffres clés et ne plus rater une échéance.</p><p class="quand">Conseil IT, depuis octobre 2026</p><p class="quand">Recueil des besoins, maquettage avec Claude</p></div>
+  <div><p class="fort">Une application web créée de zéro pour suivre les chiffres clés et ne plus rater une échéance.</p><p class="quand">Conseil IT, depuis octobre 2026</p><p class="quand">Recueil des besoins, maquettage avec Claude, Python, SQLite</p></div>
 </div>
-<canvas class="dessin" data-forme="contrats" aria-hidden="true"></canvas>
-<div class="clair"><section class="bloc recit">
-  <div><h2>Le besoin</h2><p>Une direction commerciale voulait une vue globale de ses contrats grands comptes. Je fais le lien entre le métier, le chef de projet et le développeur.</p></div>
-  <div><h2>Mon travail</h2><ul><li>Recueil et formalisation des besoins</li><li>Maquette conçue avec Claude, puis suivi du développement</li><li>Indicateurs clés&nbsp;: chiffre d'affaires, ETP, sous-traitance, TJM</li><li>Alertes et contrôle de la qualité des données</li></ul></div>
-  <div><h2>Le résultat</h2><ul><li>Une vue du portefeuille par client et par contrat</li><li>Des alertes sur les échéances, les préavis et les fins de contrat</li><li>Les engagements consultables rapidement, pour éviter les pénalités</li></ul></div>
+<div class="clair"><section class="bloc" id="demo">
+  <h2>Une échéance oubliée peut coûter un an d'engagement</h2>
+  <p class="fort chapeau">Avancez dans l'année 2026&nbsp;: l'outil relit chaque contrat et dit quoi faire, et quand.</p>
+  <div class="bord"><div class="reglages"><label for="jour">Date <output id="jour-lu" for="jour"></output><input type="range" id="jour" min="0" max="11" step="1" value="6"></label><label for="client">Client<select id="client"></select></label></div><div class="kpi" aria-live="polite"></div><div class="duo" style="margin-top:0"><div><h3>À faire</h3><ul class="liste alertes" id="alertes"></ul></div><div><h3>Contrats en cours</h3><svg id="frise" class="fixe" role="img" aria-label="Durée des huit contrats et date choisie"></svg><p class="cle"><span><i style="background:#c8322b"></i>Cette semaine</span><span><i style="background:#d9703f"></i>À préparer</span><span><i style="background:#0f6fb8"></i>À surveiller</span><span><i style="background:#8ba6b6"></i>Rien à faire</span></p></div></div></div>
+  <p class="legende">Données entièrement fictives, générées pour ce projet.</p>
+</section></div>
+<section class="bloc mission"><h2>La mission d'origine</h2><div class="recit">
+  <div><h3>Le besoin</h3><p>Une direction commerciale voulait une vue globale de ses contrats grands comptes. Je fais le lien entre le métier, le chef de projet et le développeur.</p></div>
+  <div><h3>Mon travail</h3><ul><li>Recueil et formalisation des besoins</li><li>Maquette conçue avec Claude, puis suivi du développement</li><li>Indicateurs clés&nbsp;: chiffre d'affaires, ETP, sous-traitance, TJM</li><li>Alertes et contrôle de la qualité des données</li></ul></div>
+  <div><h3>Le résultat</h3><ul><li>Une vue du portefeuille par client et par contrat</li><li>Des alertes sur les échéances, les préavis et les fins de contrat</li><li>Les engagements consultables rapidement, pour éviter les pénalités</li></ul></div>
+</div></section>
+<div class="clair"><section class="bloc" id="methode">
+  <h2>Comment fonctionne cette version</h2>
+  <ul class="methode"><li><h3>Calculer les dates sans dériver</h3><p>Le 31 janvier plus un mois donne le 28 février, jamais le 3 mars. Chaque période repart de la date de début, et un préavis qui tombe un week-end avance au vendredi.</p></li><li><h3>Une règle, une fonction</h3><p>Préavis, fin de contrat, plafond, sous-traitance, remise, révision&nbsp;: chaque règle se lit seule, se teste seule et produit une action claire.</p></li><li><h3>Tenir compte des avenants</h3><p>Un avenant ne s'applique qu'à partir de sa signature. L'outil peut donc rejouer n'importe quelle date et montrer ce qu'on savait ce jour-là.</p></li><li><h3>Refuser les données fausses</h3><p>Un préavis plus long que la période est refusé à la saisie. La base garde une trace des changements de plafond, avec l'ancienne et la nouvelle valeur.</p></li></ul>
+  <div class="limites"><div><h3>Ce qu'il faut garder en tête</h3><p>Les huit clients, les montants et les clauses sont inventés.</p><p>Lire un contrat reste un travail humain&nbsp;: l'outil surveille les clauses, il ne les interprète pas.</p></div>
+  <div><h3>Le code</h3><p>Programme complet, avec ses tests. Je l'ai réalisé en 2026 avec l'aide de Claude, sans aucun code ni donnée de la mission.</p><p>Python, SQLite, pytest</p><a class="bouton sombre" href="https://github.com/daguima2296/daguima2296.github.io/tree/main/code/pilotage-contrats">Voir le code</a></div></div>
 </section></div>
 <div class="voisins"><a href="../#projets">Tous les projets</a><a href="detection-fraude.html">Projet suivant&nbsp;: Repérer les fraudes aux arrêts maladie</a></div>
 <section class="bloc contact" id="contact">
@@ -33,6 +44,8 @@
   <p><a href="https://www.linkedin.com/in/daguima/">Écrire sur LinkedIn</a><a href="https://github.com/daguima2296">Voir mon GitHub</a></p>
 </section>
 </main>
-<script src="../assets/points.js"></script>
+<script src="../assets/outils.js"></script>
+<script src="../assets/donnees/pilotage-contrats.js"></script>
+<script src="../assets/pilotage-contrats.js"></script>
 </body>
 </html>

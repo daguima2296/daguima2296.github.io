@@ -21,11 +21,22 @@
   <h1>Suivre les parcours clients</h1>
   <div><p class="fort">Des tableaux de bord marketing, du premier contact à la conversion.</p><p class="quand">Banque, juillet à décembre 2025</p><p class="quand">MicroStrategy, SQL, Hive, Python</p></div>
 </div>
-<canvas class="dessin" data-forme="parcours" aria-hidden="true"></canvas>
-<div class="clair"><section class="bloc recit">
-  <div><h2>Le besoin</h2><p>Les équipes marketing d'une banque voulaient une vision claire de leurs leads, de leurs campagnes et des parcours clients.</p></div>
-  <div><h2>Mon travail</h2><ul><li>Recueil des besoins et traduction en tableaux de bord</li><li>Indicateurs, filtres, segmentation et entonnoir de conversion</li><li>Contrôle de la fiabilité des données</li><li>Études statistiques sur les comportements clients</li></ul></div>
-  <div><h2>Le résultat</h2><ul><li>Des tableaux de bord de performance marketing et CRM</li><li>Des recommandations tirées des analyses</li><li>Des supports clairs pour les managers et les équipes</li></ul></div>
+<div class="clair"><section class="bloc" id="demo">
+  <h2>Le dernier clic oublie la publicité</h2>
+  <p class="fort chapeau">Un client voit une publicité, compare, passe en agence, puis signe. À qui doit-on la signature&nbsp;? La réponse change avec la méthode.</p>
+  <div class="bord"><div class="filtres" id="methodes" role="group" aria-label="Choisir une méthode"></div><div class="duo" style="margin-top:0"><div><h3>Signatures attribuées à chaque canal</h3><svg id="canaux" class="fixe" role="img" aria-label="Signatures attribuées à chaque canal"></svg><p class="cle"><span><i style="background:#0f6fb8"></i>Méthode choisie</span><span><i style="background:#ff4b3e"></i>Dernier contact</span></p></div><div><h3>Coût d'une signature</h3><ul class="prix" id="couts"></ul></div></div><h3>Où les clients s'arrêtent</h3><div class="filtres" id="segments" role="group" aria-label="Choisir un segment"></div><svg id="entonnoir" class="fixe" role="img" aria-label="Entonnoir de souscription"></svg><h3>Le nouveau formulaire aide-t-il&nbsp;?</h3><p class="aide">Écart entre l'ancien et le nouveau, avec sa marge à 95&nbsp;%. Si la marge touche zéro, on ne peut pas conclure.</p><svg id="ab" class="fixe" role="img" aria-label="Effet du nouveau formulaire"></svg></div>
+  <p class="legende">Données entièrement fictives, générées pour ce projet.</p>
+</section></div>
+<section class="bloc mission"><h2>La mission d'origine</h2><div class="recit">
+  <div><h3>Le besoin</h3><p>Les équipes marketing d'une banque voulaient une vision claire de leurs leads, de leurs campagnes et des parcours clients.</p></div>
+  <div><h3>Mon travail</h3><ul><li>Recueil des besoins et traduction en tableaux de bord</li><li>Indicateurs, filtres, segmentation et entonnoir de conversion</li><li>Contrôle de la fiabilité des données</li><li>Études statistiques sur les comportements clients</li></ul></div>
+  <div><h3>Le résultat</h3><ul><li>Des tableaux de bord de performance marketing et CRM</li><li>Des recommandations tirées des analyses</li><li>Des supports clairs pour les managers et les équipes</li></ul></div>
+</div></section>
+<div class="clair"><section class="bloc" id="methode">
+  <h2>Comment fonctionne cette version</h2>
+  <ul class="methode"><li><h3>Reconstruire les parcours en SQL</h3><p>Des fonctions de fenêtrage remettent les événements dans l'ordre, découpent les visites après 30 minutes d'inactivité et ne comptent une étape que si la précédente a eu lieu avant.</p></li><li><h3>Retirer un canal pour mesurer son poids</h3><p>Une chaîne de Markov calcule combien de signatures disparaîtraient sans ce canal. La valeur de Shapley, issue de la théorie des jeux, sert de deuxième avis.</p></li><li><h3>Croiser avec le coût</h3><p>Un canal qui signe beaucoup n'est pas forcément rentable. Le coût par signature change le classement.</p></li><li><h3>Lire un test A/B sans se mentir</h3><p>Le formulaire améliore une étape, c'est solide. Mais l'effet sur les signatures n'est pas prouvé. Pour voir un écart de 0,5 point, il faudrait environ 104&nbsp;000 clients par version.</p></li></ul>
+  <div class="limites"><div><h3>Ce qu'il faut garder en tête</h3><p>Les 40&nbsp;000 parcours et les coûts sont fictifs.</p><p>L'attribution répartit les signatures observées, elle ne prouve pas la cause. Seul un test, canal coupé ou non, le ferait.</p></div>
+  <div><h3>Le code</h3><p>Programme complet, avec ses tests. Je l'ai réalisé en 2026 avec l'aide de Claude, sans aucun code ni donnée de la mission.</p><p>SQL, DuckDB, Python, SciPy, pytest</p><a class="bouton sombre" href="https://github.com/daguima2296/daguima2296.github.io/tree/main/code/parcours-clients">Voir le code</a></div></div>
 </section></div>
 <div class="voisins"><a href="../#projets">Tous les projets</a><a href="pilotage-prevoyance.html">Projet suivant&nbsp;: Piloter un portefeuille d'assurance</a></div>
 <section class="bloc contact" id="contact">
@@ -33,6 +44,8 @@
   <p><a href="https://www.linkedin.com/in/daguima/">Écrire sur LinkedIn</a><a href="https://github.com/daguima2296">Voir mon GitHub</a></p>
 </section>
 </main>
-<script src="../assets/points.js"></script>
+<script src="../assets/outils.js"></script>
+<script src="../assets/donnees/parcours-clients.js"></script>
+<script src="../assets/parcours-clients.js"></script>
 </body>
 </html>
