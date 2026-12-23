@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniela, data analyst BI et data science</title>
+<meta name="description" content="Portfolio de Daniela, data analyst BI et data science près de Bordeaux : Power BI, SQL, Python et Dataiku.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque/index.css">
+<style>
+  :root {
+    --fond: #f4f6fa;
+    --encre: #1b1b38;
+    --doux: #575a78;
+    --filet: #cfd4e2;
+    --bordeaux: #8c1846;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--encre);
+    font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .page { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: "Bricolage Grotesque Variable", system-ui, sans-serif; line-height: 1.15; margin: 0; text-wrap: balance; }
+  p { margin: 0; max-width: 62ch; }
+  a { color: var(--bordeaux); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--bordeaux); outline-offset: 3px; }
+
+  nav { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 24px 0; }
+  nav a { color: var(--encre); text-decoration: none; padding: 6px 0; }
+  nav a:hover { text-decoration: underline; }
+  nav .nom { font-weight: 700; margin-right: auto; }
+
+  .accueil { padding: 56px 0 24px; }
+  h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 700; letter-spacing: -0.02em; max-width: 17ch; }
+  .accueil p { margin-top: 20px; font-size: 1.2rem; color: var(--doux); }
+
+  .courbe { margin: 24px 0 0; }
+  .courbe svg { display: block; width: 100%; height: auto; }
+  .courbe figcaption { color: var(--doux); font-size: 0.95rem; }
+
+  section { padding: 64px 0 0; }
+  h2 { font-size: 1.9rem; margin-bottom: 24px; }
+
+  .projet { display: grid; grid-template-columns: 190px 1fr; gap: 8px 32px; padding: 32px 0; border-top: 1px solid var(--filet); }
+  .projet h3 { font-size: 1.45rem; margin-bottom: 10px; }
+  .projet .outils { font-weight: 600; }
+  .projet .etat { color: var(--bordeaux); font-size: 0.95rem; }
+  .projet .liens { margin-top: 12px; }
+
+  dl { display: grid; grid-template-columns: 190px 1fr; gap: 16px 32px; margin: 32px 0 0; }
+  dt { font-weight: 600; }
+  dd { margin: 0; max-width: 62ch; }
+
+  #contact { padding-bottom: 80px; }
+  #liens { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 20px; font-size: 1.15rem; font-weight: 600; }
+
+  @media (max-width: 640px) {
+    .accueil { padding-top: 28px; }
+    .projet, dl { grid-template-columns: 1fr; }
+    dl { gap: 4px; }
+    dd { margin-bottom: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav aria-label="Navigation principale">
+    <a class="nom" href="#haut">Daniela</a>
+    <a href="#projets">Projets</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main id="haut">
+    <div class="accueil">
+      <h1>Data analyst BI &amp; data science</h1>
+      <p>Je transforme des données dispersées en tableaux de bord utiles, et je développe ma pratique de la prévision et du machine learning. Basée près de Bordeaux.</p>
+    </div>
+
+    <!-- Trait plein = réalisé, pointillés = à venir.
+         Quand un projet est terminé, remplis son cercle : fill="#8c1846" -->
+    <figure class="courbe">
+      <svg viewBox="0 0 1000 220" role="img" aria-label="Courbe : les missions et le premier projet en trait plein, les deux projets à venir en pointillés">
+        <path d="M0 185 L60 172 L115 180 L175 150 L235 160 L300 128 L360 140 L430 112 L500 120 L580 90" fill="none" stroke="#1b1b38" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M580 90 L670 100 L760 64 L850 74 L940 34" fill="none" stroke="#8c1846" stroke-width="4" stroke-dasharray="3 11" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="580" cy="90" r="9" fill="#1b1b38"/>
+        <g fill="#f4f6fa" stroke="#8c1846" stroke-width="4">
+          <circle cx="760" cy="64" r="9"/>
+          <circle cx="940" cy="34" r="9"/>
+        </g>
+      </svg>
+      <figcaption>En trait plein, mes missions et mon premier projet. En pointillés, les deux projets que je construis.</figcaption>
+    </figure>
+
+    <section id="projets">
+      <h2>Projets</h2>
+
+      <article class="projet">
+        <div>
+          <p class="outils">Python, NLP, Streamlit</p>
+          <p class="etat">Réalisé en 2023</p>
+        </div>
+        <div>
+          <h3>Comprendre la satisfaction client à partir de 41&nbsp;000 avis</h3>
+          <p>VerbaSatisPyzer collecte des avis Trustpilot sur quatre sites d'e-commerce, puis prédit si le client est satisfait. Les meilleurs modèles classent correctement environ 91&nbsp;% des 8&nbsp;297 avis de test. Les sujets abordés sont repérés par clustering, et le tout est présenté dans une application Streamlit avec un chatbot.</p>
+          <!-- À activer quand le dépôt nettoyé est en ligne :
+          <p class="liens"><a href="LIEN">Voir le code</a></p> -->
+        </div>
+      </article>
+
+      <article class="projet">
+        <div>
+          <p class="outils">Power BI, SQL</p>
+          <p class="etat">En préparation</p>
+        </div>
+        <div>
+          <h3>Quels rapports sont vraiment consultés&nbsp;?</h3>
+          <p>Une entreprise publie beaucoup de rapports sans savoir lesquels servent. Ce projet va de la donnée brute au tableau de bord pour repérer les rapports utiles et ceux à retirer. Toutes les données sont fictives.</p>
+          <!-- À activer quand le projet est prêt :
+          <p class="liens"><a href="LIEN">Voir le projet</a></p> -->
+        </div>
+      </article>
+
+      <article class="projet">
+        <div>
+          <p class="outils">Dataiku</p>
+          <p class="etat">À venir</p>
+        </div>
+        <div>
+          <h3>Repérer les clients sur le point de partir</h3>
+          <p>Un projet complet, de la préparation des données au modèle, avec une explication des résultats pensée pour les équipes métier.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="parcours">
+      <h2>Parcours</h2>
+      <p>J'ai travaillé en mission dans le secteur bancaire, où j'ai créé des tableaux de bord et retravaillé des tableaux de bord existants.</p>
+      <dl>
+        <dt>Power BI</dt>
+        <dd>Modèle de données, DAX, Power Query, maintenance et optimisation des performances.</dd>
+        <dt>MicroStrategy</dt>
+        <dd>Utilisé en mission dans le secteur bancaire.</dd>
+        <dt>Data science</dt>
+        <dd>Séries temporelles en mission, et formation continue Data Scientist chez DataScientest (promotion septembre 2022).</dd>
+        <dt>En formation</dt>
+        <dd>Dataiku, des bases jusqu'à un projet complet.</dd>
+      </dl>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Une mission, un poste ou une question sur un projet ? Écrivez-moi.</p>
+      <div id="liens"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+  // ===== À COMPLÉTER : mets tes liens entre les guillemets =====
+  // Un lien laissé vide n'apparaît pas sur la page.
+  const LINKEDIN = "https://www.linkedin.com/in/daguima/";
+  const GITHUB   = "https://github.com/daguima2296";
+  const EMAIL    = "";
+  // =============================================================
+
+  const zone = document.getElementById("liens");
+  const ajouter = (texte, url) => {
+    const a = document.createElement("a");
+    a.textContent = texte;
+    a.href = url;
+    zone.append(a);
+  };
+  if (LINKEDIN) ajouter("LinkedIn", LINKEDIN);
+  if (GITHUB) ajouter("GitHub", GITHUB);
+  if (EMAIL) ajouter(EMAIL, "mailto:" + EMAIL);
+  if (!zone.children.length) document.getElementById("contact").hidden = true, document.querySelector('nav a[href="#contact"]').hidden = true;
+</script>
+</body>
+</html>
