@@ -72,9 +72,15 @@
       return z;
     }
     return function (texte) {
-      const t = texte.normalize("NFC"), tout = lire(t, false), p = tout.probas["1"], fige = zonesDe("toujours", nu(t))[0];
+      const t = texte.normalize("NFC"), tout = lire(t, false); let p = tout.probas["1"]; const fige = zonesDe("toujours", nu(t))[0];
       if (fige) return { satisfait: Math.min(p, .05), ironie: true, reste: null, compliments: [fige.slice(0, 2)], lecture: tout, t };
-      const zones = compliments(t); let reste = t; [...zones].reverse().forEach(([a, b]) => { reste = reste.slice(0, a) + " " + reste.slice(b); });
+      const niee = new RegExp(indices.niee), n = nu(t), expr = (k, niees = false) => zonesDe(k, n).filter(([a]) => niee.test(n.slice(0, a)) === niees).map(z => z.slice(0, 2));
+      const sans = l => { let x = t; [...l].reverse().forEach(([a, b]) => { x = x.slice(0, a) + " " + x.slice(b); }); return x; }, assez = x => x.trim().split(/\s+/).length > 1, mince = x => x.trim().split(/\s+/).length < 5;
+      const insultes = expr("insulte");
+      if (insultes.length) { const r = sans(insultes), ironie = assez(r) && lire(r, false).probas["1"] > .5 && !zonesDe("contraste", n).length; return { satisfait: Math.min(p, .05), ironie, reste: null, compliments: ironie ? compliments(t) : [], insultes, lecture: tout, t }; }
+      const tournures = expr("faux_negatif");
+      if (tournures.length) { const r = sans(tournures); if (mince(r) || lire(r, false).probas["1"] > .35) return { satisfait: Math.max(p, .9), ironie: false, reste: null, compliments: [], tournures, lecture: tout, t }; }
+      const zones = compliments(t), ecartees = expr("insulte", true); if (ecartees.length && !zones.length) p = Math.max(p, lire(sans(ecartees), false).probas["1"]); let reste = t; [...zones].reverse().forEach(([a, b]) => { reste = reste.slice(0, a) + " " + reste.slice(b); });
       const q = zones.length && reste.trim().split(/\s+/).length > 1 ? lire(reste, false).probas["1"] : null, ironie = q !== null && q < SEUIL;
       return { satisfait: ironie ? Math.min(p, q) : p, ironie, reste: q, compliments: zones, lecture: tout, t, texteReste: reste.replace(/\s+/g, " ").replace(/^[\s,.!?;:]+/, "").trim() };
     };
@@ -87,5 +93,8 @@ const SATISFACTION = {"vecteurs":{"dim":100,"amorti":0.15,"mots":"aa aaron aband
  "politesse": "\\bmerci (?:de(?! m'avoir)|d'|d avance|par avance|a tous|a vous|pour (?:votre|vos) (?:reponse|aide|retour|comprehension|avis|commentaires?|remarques?|attention))|\\bmerci (?:a|pour) (?:tous|toute|l'equipe)\\b",
  "contraste": "\\b(?:mais|malgre|sauf|cependant|toutefois|pourtant|neanmoins|par contre|en revanche|hormis|seul bemol|bemol|meme si|excepte)\\b",
  "heureusement": "\\b(?:resolu\\w*|(?:est|vite) regle\\w*|solution trouvee|remboursee? (?:rapidement|immediatement|aussitot|de suite|tout de suite|dans la journee)|remplacee? (?:rapidement|immediatement|gratuitement)|(?:m'ont|m'a|m a|ma|j'ai ete|ont|a) (?:(?!jamais|pas|toujours|rien)\\w+ )?(?:rembourse\\w*|echange\\w*|remplace\\w*))\\b",
- "toujours": "\\bmerci pour (?:rien|que dalle)\\b|\\bca vous fait rire\\b|\\bc'est (?:ironique|du second degre)\\b"
+ "toujours": "\\bmerci pour (?:rien|que dalle)\\b|\\bca vous fait rire\\b|\\bc'est (?:ironique|du second degre)\\b",
+ "insulte": "\\b(?:bon(?:ne)?s? a rien|moins que rien|incapables?|incompetent(?:e|s|es)?|guignols?|clowns?|charlots?|branquignols?|rigolos?|tocards?|boulets|nullards?|ringards|ordures|pourris|(?:gros )?(?:nuls|nulles|nazes)|voleurs?|voleuses?|escrocs?|arnaqueurs?|menteurs?|menteuses?|abrutis?|imbeciles?|idiots?|cretins?|debiles?|cons|connards?|minables?|pitoyables?|lamentables?|(?:la )?honte (?:totale|absolue)|bande (?:de |d')\\w+|a la noix|a la ramasse|a cote de la plaque|de pacotille|du grand n'importe quoi|n'importe quoi|foutage de gueule|fout\\w* de (?:moi|nous|ma gueule|la gueule)|moqu\\w* (?:de moi|du monde|de nous|des gens|des clients)|pren\\w* (?:pour|les gens pour) (?:un |une |des )?(?:con|conne|cons|idiote?s?|imbeciles?|pigeons?|billes?|debiles?)|n'arrive a la cheville|brass\\w* du vent|pete\\w* plus haut|aucun respect|comme (?:mes|ses|leurs) pieds|comme un pied|d'une nullite|sans foi ni loi|laisse\\w* a desirer|bon pour la (?:poubelle|casse)|bonn?e?s? a jeter|poudre aux yeux|attrape-?nigauds?|miroir aux alouettes|jet\\w* l'argent par les fenetres|(?:tout )?sauf (?:serieux|professionnels?|competents?|fiables?|rapides?))\\b",
+ "faux_negatif": "\\b(?:pas mal(?: du tout)?|une tuerie|une bombe|de la bombe|ca dechire|qui dechire|d'enfer|du tonnerre|mortel|a tomber(?: par terre)?|rien a (?:redire|dire|reprocher|envier)|que du bonheur|au poil|aux petits oignons|nickel(?: chrome)?|les doigts dans le nez|sans (?:accroc|fausse note|pepin|bavure)|on ne peut (?:pas )?(?:rever|faire) mieux|difficile de faire mieux|y a pas mieux|jamais (?:ete )?decue?s?|pas (?:ete )?decue?s?)\\b",
+ "niee": "\\b(?:pas|jamais|aucune?s?|ni|sans|contrairement aux|craign\\w+|peur|crain\\w+|croyais|pensais|m'attendais a)\\s+(?:(?:d'|de |des |un |une |a )?(?:\\w+\\s+)?)?$"
 }};

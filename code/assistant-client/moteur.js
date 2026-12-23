@@ -7,6 +7,8 @@
   const VIDES = new Set("je tu il elle on nous vous ils elles le la les un une des de du et est es en au aux ce ces cet cette mon ma mes que qui ne se me si sur pour par avec dans mais ou ai ont etait etre avoir plus tres tout fait cela suis sont ete".split(" "));
   const lettres = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const mots = t => lettres(t).match(/[a-z]{2,}/g) || [];
+  // Des expressions à lire d'un bloc : « bons à rien » n'a rien d'un compliment.
+  const INSULTE = /\b(?:bon(?:ne)?s? a rien|moins que rien|incapables?|incompetent(?:e|s|es)?|guignols?|clowns?|charlots?|branquignols?|rigolos?|tocards?|boulets|nullards?|ringards|ordures|pourris|(?:gros )?(?:nuls|nulles|nazes)|voleurs?|voleuses?|escrocs?|arnaqueurs?|menteurs?|menteuses?|abrutis?|imbeciles?|idiots?|cretins?|debiles?|cons|connards?|minables?|pitoyables?|lamentables?|(?:la )?honte (?:totale|absolue)|bande (?:de |d')\w+|a la noix|a la ramasse|a cote de la plaque|de pacotille|du grand n'importe quoi|n'importe quoi|foutage de gueule|fout\w* de (?:moi|nous|ma gueule|la gueule)|moqu\w* (?:de moi|du monde|de nous|des gens|des clients)|pren\w* (?:pour|les gens pour) (?:un |une |des )?(?:con|conne|cons|idiote?s?|imbeciles?|pigeons?|billes?|debiles?)|n'arrive a la cheville|brass\w* du vent|pete\w* plus haut|aucun respect|comme (?:mes|ses|leurs) pieds|comme un pied|d'une nullite|sans foi ni loi|laisse\w* a desirer|bon pour la (?:poubelle|casse)|bonn?e?s? a jeter|poudre aux yeux|attrape-?nigauds?|miroir aux alouettes|jet\w* l'argent par les fenetres|(?:tout )?sauf (?:serieux|professionnels?|competents?|fiables?|rapides?))\b/, NIEE = /\b(?:pas|jamais|aucune?s?|ni|sans|contrairement aux|craign\w+|peur|crain\w+|croyais|pensais|m'attendais a)\s+(?:(?:d'|de |des |un |une |a )?(?:\w+\s+)?)?$/;
   const jours = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
   const date = d => { const [, m, j] = d.split("-"); return `${+j === 1 ? "1er" : +j} ${MOIS[m - 1]}`; };
   const euros = v => v.toLocaleString("fr-FR", { minimumFractionDigits: v % 1 ? 2 : 0 }) + "\u00a0€";
@@ -97,6 +99,8 @@
       if (e.transfert) { regle("Conversation déjà transmise"); dire("Un conseiller a votre dossier. Vous pouvez recommencer une conversation pour une autre demande."); return fin(); }
 
       const n = comprendre(texte.replace(/^\s*(bonjour|bonsoir|salut|hello|bjr)( (madame|monsieur|à tous))?[\s,.!]*(?=\S)/i, "")), numero = (t.match(/\b\d{5}\b/g) || []).find(x => Object.hasOwn(C, x)), faux = !numero && (t.match(/\b\d{4,7}\b/) || [])[0];
+      const insulte = t.match(INSULTE);
+      if (insulte && !NIEE.test(t.slice(0, insulte.index)) && (n.confiance < SEUIL || ["satisfait", "autre", "colere"].includes(n.sujet))) { Object.keys(n.probas).forEach(k => n.probas[k] = k === "colere" ? 1 : 0); n.sujet = "colere"; n.confiance = 1; n.connus = n.connus || 1; n.utiles = mots(insulte[0]).filter(m => m.length > 1); }
       Object.assign(lu, n);
       if (numero) { if (numero !== e.commande) { e.commande = numero; e.action = null; if (e.attend === "accord" || e.attend === "voisin") e.attend = null; } lu.infos.push(`Commande ${numero}`); fait(`Commande ${numero}, ${C[numero].article}, ${euros(C[numero].montant)}`); }
 

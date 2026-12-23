@@ -32,7 +32,7 @@ test("les fautes de frappe sont rattrapées", () => {
   assert.equal(a.comprendre("rembourcement svp").sujet, "remboursement"); assert.equal(a.comprendre("livrason en retard").sujet, "livraison"); assert.equal(a.comprendre("je suis envervée").sujet, "colere");
 });
 test("la colère n'est jamais remerciée", () => {
-  for (const m of ["je suis énervée", "je suis envervée", "énervée", "vous êtes nuls", "je suis très déçue", "j'en ai marre"]) assert.match(jouer(m).messages[0], /comprends/, m);
+  for (const m of ["je suis énervée", "je suis envervée", "énervée", "vous êtes nuls", "je suis très déçue", "j'en ai marre", "je suis méga contente vous êtes vraiment les meilleurs et des bons à rien !!!!!"]) assert.match(jouer(m).messages[0], /comprends/, m);
   assert.equal(jouer("je suis énervée", "j'en ai marre", "c'est honteux").etat.transfert.priorite, "haute");
 });
 test("le problème passe avant l'humeur", () => assert.equal(jouer("je suis très déçue de ma cafetière elle fuit", "50342").etat.action.type, "retour"));
