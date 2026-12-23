@@ -4,220 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniela, data analyst BI et data science</title>
-<meta name="description" content="Portfolio de Daniela, data analyst BI et data science près de Bordeaux. 41 482 avis clients, dessinés un par un.">
+<meta name="description" content="Portfolio de Daniela, data analyst BI et data science près de Bordeaux : tableaux de bord, modèles et outils de décision.">
 <meta name="theme-color" content="#2e0619">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5/wdth.css">
-<style>
-:root {
-  --vin: #2e0619; --rose: #ffe9ec; --rose-doux: #dfb0bd; --ciel: #dcecf5; --prune: #6b2340;
-  --n1: #ff4b3e; --n2: #ff8f66; --n3: #f6cdbd; --n4: #9fd6ef; --n5: #3fb0ff;
-  --marge: clamp(20px, 4.5vw, 72px);
-}
-* { box-sizing: border-box; }
-html { background: var(--vin); }
-body { margin: 0; color: var(--rose); font: 400 1.125rem/1.55 "Mona Sans Variable", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
-h2, h3 { font-stretch: 125%; font-weight: 800; line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; }
-a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-a:focus-visible { outline: 3px solid currentColor; outline-offset: 6px; }
-.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-
-/* ---------- Histoire ---------- */
-#histoire { position: relative; height: 640vh; }
-.scene { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-nav { position: absolute; z-index: 3; top: 0; right: 0; padding: 26px var(--marge); display: flex; gap: 28px; font-weight: 600; }
-nav a { text-decoration: none; padding: 6px 0; }
-nav a:hover { text-decoration: underline; }
-.etape { position: absolute; z-index: 2; left: var(--marge); width: min(33vw, 460px); top: 50%; transform: translateY(-50%); }
-.etape h2 { font-size: clamp(1.9rem, 3.1vw, 3.3rem); margin-bottom: 22px; }
-.etape p + p { margin-top: 14px; }
-.etape .note { color: var(--rose-doux); font-size: 1rem; }
-.etape.accueil { top: auto; bottom: clamp(28px, 7vh, 72px); transform: none; width: auto; right: var(--marge); display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
-.accueil .role { font-stretch: 125%; font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.9rem); line-height: 1.08; letter-spacing: -0.02em; }
-.accueil .invite { max-width: 34ch; }
-.repere { position: absolute; z-index: 2; transform: translateX(-50%); text-align: center; line-height: 1.25; white-space: nowrap; font-size: 1rem; color: var(--rose-doux); pointer-events: none; }
-.repere b { display: block; font-stretch: 125%; font-weight: 800; font-size: 1.25rem; color: var(--rose); font-feature-settings: "tnum"; }
-
-/* ---------- Partie claire ---------- */
-.clair { position: relative; background: var(--ciel); color: var(--vin); }
-.bloc { padding: clamp(80px, 13vh, 150px) var(--marge); }
-.titre { font-size: clamp(2.4rem, 6.4vw, 6.2rem); max-width: 14ch; }
-.grille { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 120px); margin-top: clamp(40px, 7vh, 80px); }
-.grille p { max-width: 54ch; }
-.grille p + p { margin-top: 18px; }
-.fort { font-size: 1.35rem; line-height: 1.4; font-weight: 600; }
-.barres { list-style: none; display: grid; gap: 20px; }
-.barres .nom { display: flex; justify-content: space-between; gap: 16px; font-weight: 600; margin-bottom: 7px; }
-.barres .val { font-feature-settings: "tnum"; }
-.piste { height: 22px; background: #c3dae7; }
-.piste i { display: block; height: 100%; background: #0f6fb8; }
-.barres .base i { background: #8ba6b6; }
-.legende { margin-top: 20px; font-size: 1rem; color: var(--prune); }
-.code { font-weight: 700; }
-.mesure { font-size: 1.15rem; margin-bottom: 18px; }
-.barres + .mesure { margin-top: 38px; }
-.essai { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 120px); margin-top: clamp(64px, 11vh, 120px); }
-.essai h3 { font-size: clamp(1.7rem, 3vw, 2.7rem); margin-bottom: 14px; }
-textarea { display: block; width: 100%; margin-top: 18px; padding: 18px 20px; border: 2px solid var(--vin); border-radius: 0; background: #fff; color: var(--vin); font: 500 1.3rem/1.45 "Mona Sans Variable", system-ui, sans-serif; resize: vertical; }
-textarea:focus-visible, button:focus-visible { outline: 3px solid #0f6fb8; outline-offset: 3px; }
-.exemples { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-.exemples button { padding: 10px 14px; border: 0; background: #c3dae7; color: var(--vin); font: 500 1rem/1.3 "Mona Sans Variable", system-ui, sans-serif; text-align: left; cursor: pointer; }
-.exemples button:hover { background: #a9cadb; }
-.verdict { font-stretch: 125%; font-weight: 800; font-size: clamp(1.7rem, 3vw, 2.7rem); line-height: 1.1; letter-spacing: -.02em; }
-.jauge { position: relative; height: 22px; margin-top: 22px; background: linear-gradient(90deg, #ff4b3e, #f6cdbd 50%, #3fb0ff); }
-.jauge i { position: absolute; top: -7px; bottom: -7px; width: 6px; margin-left: -3px; background: var(--vin); transition: left .25s; }
-.mots { margin-top: 26px; white-space: pre-wrap; font-size: 1.35rem; line-height: 1.75; font-weight: 500; overflow-wrap: anywhere; }
-.mots span { padding: 3px 4px; }
-@media (prefers-reduced-motion: reduce) { .jauge i { transition: none; } }
-.suite { border-top: 2px solid var(--vin); }
-.suite h2 { font-size: clamp(1.9rem, 3.6vw, 3.3rem); }
-.suite h3 { font-size: clamp(1.35rem, 2.1vw, 1.95rem); line-height: 1.14; margin-bottom: 14px; }
-.suite .outil { margin-top: 14px; font-weight: 600; color: var(--prune); }
-
-/* ---------- Parcours ---------- */
-.parcours h2 { font-size: clamp(1.9rem, 3.6vw, 3.3rem); max-width: 22ch; }
-.missions { list-style: none; margin-top: clamp(40px, 7vh, 80px); }
-.missions li { display: grid; grid-template-columns: minmax(260px, 5fr) 7fr; gap: 14px clamp(32px, 5vw, 80px); padding: 30px 0; border-top: 1px solid #6d3049; }
-.missions h3, .savoir h3 { font-size: 1.4rem; line-height: 1.15; }
-.quand { margin-top: 8px; color: var(--rose-doux); }
-.temps { position: relative; height: 10px; background: #481430; margin: 8px 0 18px; }
-.temps i { position: absolute; top: 0; bottom: 0; background: var(--n5); }
-.missions p { max-width: 64ch; }
-.savoir { border-top: 1px solid #6d3049; padding-top: 40px; margin-top: 0; }
-.savoir h3 { margin-bottom: 14px; }
-
-/* ---------- Contact ---------- */
-.contact { background: var(--n5); color: var(--vin); }
-.contact h2 { font-size: clamp(2.4rem, 6.4vw, 6.2rem); max-width: 15ch; }
-.contact p { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px 40px; font-size: 1.5rem; font-weight: 700; }
-
-@media (max-width: 820px) {
-  body { font-size: 1.05rem; }
-  .etape { top: 84px; transform: none; width: auto; right: var(--marge); }
-  .etape h2 { font-size: 1.65rem; margin-bottom: 12px; }
-  .etape p + p { margin-top: 8px; }
-  .etape .note { font-size: .92rem; }
-  .etape.accueil { flex-direction: column; align-items: flex-start; gap: 18px; }
-  nav { left: 0; justify-content: flex-end; gap: 20px; padding-top: 18px; }
-  .repere { font-size: .86rem; } .repere b { font-size: .98rem; }
-  .grille, .essai { grid-template-columns: 1fr; }
-  .missions li { grid-template-columns: 1fr; }
-}
-@media (max-width: 820px) and (max-height: 700px) { .etape .note { display: none; } }
-
-/* Sans WebGL : le récit reste lisible, étape par étape */
-.simple #histoire { height: auto; }
-.simple .scene { position: relative; height: auto; padding: 120px var(--marge) 40px; }
-.simple .etape, .simple .etape.accueil { position: static; transform: none; width: auto; max-width: 60ch; margin-bottom: 64px; opacity: 1 !important; visibility: visible !important; }
-.simple canvas, .simple .repere { display: none; }
-.simple h1.cache { position: static; width: auto; height: auto; clip-path: none; font-size: 5rem; font-weight: 900; font-stretch: 125%; line-height: 1; margin-bottom: 30px; }
-</style>
+<link rel="preload" href="assets/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-<main>
-<section id="histoire" aria-label="41 482 avis clients, du désordre au modèle">
+<body class="une">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="moi" href="./">Daniela</a>
+  <nav aria-label="Navigation principale"><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav>
+</header>
+<main id="contenu">
+<section id="histoire" data-debut="0" data-fin="0" aria-label="Présentation">
   <div class="scene">
     <canvas aria-hidden="true"></canvas>
-    <nav aria-label="Navigation principale">
-      <a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a>
-    </nav>
-    <h1 class="cache">Daniela</h1>
-
+    <h1 class="cache">Daniela, data analyst BI et data science</h1>
     <div class="etape accueil" data-e="0">
       <p class="role">Data analyst BI<br>&amp; data science</p>
-      <p class="invite">Chacun de ces 41&nbsp;482 points est un vrai avis client. Faites défiler, je les range.</p>
-    </div>
-
-    <div class="etape" data-e="1">
-      <h2>Au départ, tout est mélangé</h2>
-      <p>J'ai collecté ces avis sur Trustpilot, pour quatre sites d'e-commerce, de 2018 à mars 2023.</p>
-      <p class="note">Il a fallu écarter les textes qui n'étaient pas en français, les robots et les codes promo, puis remettre au même format des dates comme «&nbsp;il y a 2 jours&nbsp;».</p>
-    </div>
-
-    <div class="etape" data-e="2">
-      <h2>On écrit quand on adore ou quand on déteste</h2>
-      <p>77&nbsp;% des avis donnent 1 ou 5 étoiles. Toutes les autres notes se partagent le reste.</p>
-      <p class="note">Une moyenne cacherait ces deux publics. Je regarde donc toujours la répartition avant la moyenne.</p>
-    </div>
-
-    <div class="etape" data-e="3">
-      <h2>La même question, quatre réponses</h2>
-      <p>Chez Amazon, le rouge domine&nbsp;: 2,0 sur 5 en moyenne. Chez Cdiscount, c'est 4,1.</p>
-      <p class="note">Ces notes décrivent les clients qui écrivent sur Trustpilot, pas tous les clients de ces sites.</p>
-    </div>
-
-    <div class="etape" data-e="4">
-      <h2>Puis un modèle lit le texte</h2>
-      <p>Il ne voit que les mots, et estime si le client est satisfait. Un point rouge à droite, c'est une erreur.</p>
-      <p class="note">Il a raison sur 97&nbsp;% de cette base, mais il en connaissait déjà une partie. Sur des avis jamais vus&nbsp;: 91&nbsp;%. C'est ce chiffre que je retiens.</p>
+      <div class="invite"><p>Neuf ans à transformer des données en décisions, dans la banque et l'assurance.</p>
+      <div class="boutons"><a class="bouton plein" href="#projets">Voir les projets</a><a class="bouton" href="#contact">Me contacter</a></div></div>
     </div>
   </div>
 </section>
 
-<div class="clair">
-  <section class="bloc" id="projets">
-    <h2 class="titre">Mon nettoyage effaçait le mot «&nbsp;pas&nbsp;»</h2>
-    <div class="grille">
-      <div>
-        <p class="fort">En 2023, j'ai créé VerbaSatisPyzer pour prédire la satisfaction d'un client à partir de son avis. En le reprenant en 2026 avec l'aide de Claude, j'ai trouvé une erreur classique.</p>
-        <p>Le nettoyage du texte retirait les petits mots jugés inutiles, dont «&nbsp;ne&nbsp;» et «&nbsp;pas&nbsp;». Un tiers des avis en contiennent. «&nbsp;Je ne suis pas satisfait&nbsp;» devenait «&nbsp;satisfait&nbsp;».</p>
-        <p>La nouvelle version garde la négation et la rattache aux mots qui suivent. Le modèle reste une régression logistique&nbsp;: rapide, et facile à expliquer à un métier.</p>
-        <p class="legende">Python, scikit-learn, spaCy, Keras et Streamlit en 2023. Python et scikit-learn en 2026.</p>
-        <p class="code"><a href="https://github.com/daguima2296/verbasatispyzer-v2">Voir le code de VerbaSatisPyzer</a></p>
-      </div>
-      <div>
-        <h3 class="mesure">Clients insatisfaits repérés</h3>
-        <ul class="barres">
-          <li class="base"><div class="nom"><span>Recette de 2023</span><span class="val">86&nbsp;%</span></div><div class="piste"><i style="width:86%"></i></div></li>
-          <li><div class="nom"><span>Version de 2026</span><span class="val">92&nbsp;%</span></div><div class="piste"><i style="width:92%"></i></div></li>
-        </ul>
-        <h3 class="mesure">Avis bien classés</h3>
-        <ul class="barres">
-          <li class="base"><div class="nom"><span>Toujours répondre «&nbsp;satisfait&nbsp;»</span><span class="val">66&nbsp;%</span></div><div class="piste"><i style="width:66%"></i></div></li>
-          <li class="base"><div class="nom"><span>Recette de 2023</span><span class="val">91&nbsp;%</span></div><div class="piste"><i style="width:91%"></i></div></li>
-          <li><div class="nom"><span>Version de 2026</span><span class="val">93&nbsp;%</span></div><div class="piste"><i style="width:93%"></i></div></li>
-        </ul>
-        <p class="legende">Même découpage pour les deux recettes, testées sur 6&nbsp;969 avis jamais vus. La version de 2026 apprend aussi sur les titres.</p>
-      </div>
+<section class="galerie" id="projets">
+  <div class="galerie-tete">
+    <h2>Projets</h2>
+    <div class="filtres" role="group" aria-label="Filtrer les projets">
+      <button type="button" data-filtre="tous" aria-pressed="true">Tous (8)</button><button type="button" data-filtre="bi" aria-pressed="false">Tableaux de bord (4)</button><button type="button" data-filtre="ds" aria-pressed="false">Data science (4)</button>
     </div>
-
-    <div class="essai">
-      <div>
-        <h3>À vous d'écrire un avis</h3>
-        <label for="avis">Le modèle le lit pendant que vous tapez.</label>
-        <textarea id="avis" rows="4" maxlength="600" spellcheck="false">Livraison rapide, mais le produit ne fonctionne pas et le service client ne répond jamais.</textarea>
-        <div class="exemples"><button type="button">Je n'ai pas été déçue, je recommande</button><button type="button">Aucun remboursement après deux mois</button><button type="button">J'adore quand mon colis arrive en retard</button></div>
-      </div>
-      <div class="lecture">
-        <p class="verdict" aria-live="polite"></p>
-        <div class="jauge" aria-hidden="true"><i></i></div>
-        <p class="mots" aria-hidden="true"></p>
-        <p class="legende">En bleu, les mots qui tirent vers «&nbsp;satisfait&nbsp;», en rouge vers «&nbsp;pas satisfait&nbsp;». L'ironie lui échappe encore. C'est une version allégée du modèle, qui tourne dans votre navigateur&nbsp;: rien n'est envoyé.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="bloc suite">
-    <h2>En chantier</h2>
-    <div class="grille">
-      <article>
-        <h3>Quels rapports sont vraiment consultés&nbsp;?</h3>
-        <p>Une entreprise publie 120 rapports sans savoir lesquels servent. Dans mes données fictives, 38 d'entre eux concentrent 80&nbsp;% des vues, et 18 n'ont jamais été ouverts.</p>
-        <p class="outil">Analyse SQL terminée, dashboard Power BI en construction</p>
-        <p class="code"><a href="https://github.com/daguima2296/usage-rapports">Voir le code SQL</a></p>
-      </article>
-      <article>
-        <h3>Quels clients sont sur le point de partir&nbsp;?</h3>
-        <p>Un projet complet, de la préparation des données au modèle, avec une explication des résultats pensée pour les équipes métier.</p>
-        <p class="outil">Dataiku, à venir</p>
-      </article>
-    </div>
-  </section>
-</div>
+  </div>
+  <ul class="tuiles">
+      <li data-type="ds"><a class="tuile" href="projets/verbasatispyzer.html"><canvas data-forme="avis" aria-hidden="true"></canvas><h3>Lire 41&nbsp;000 avis clients</h3><p>Un modèle qui estime si un client est satisfait et montre les mots qui comptent. À essayer en direct.</p><p class="outil">Python, scikit-learn</p></a></li>
+      <li data-type="bi"><a class="tuile" href="projets/usage-rapports.html"><canvas data-forme="usage" aria-hidden="true"></canvas><h3>Quels rapports sont vraiment consultés&nbsp;?</h3><p>Une question traitée en mission dans une banque, refaite ici sur des données fictives, avec un tableau de bord à manipuler.</p><p class="outil">SQL, Power BI</p></a></li>
+      <li data-type="bi produit"><a class="tuile" href="projets/pilotage-contrats.html"><canvas data-forme="contrats" aria-hidden="true"></canvas><h3>Piloter les contrats grands comptes</h3><p>Une application web créée de zéro pour suivre les chiffres clés et ne plus rater une échéance.</p><p class="outil">Recueil des besoins, maquettage avec Claude</p></a></li>
+      <li data-type="ds"><a class="tuile" href="projets/detection-fraude.html"><canvas data-forme="fraude" aria-hidden="true"></canvas><h3>Repérer les fraudes aux arrêts maladie</h3><p>Des modèles qui signalent les dossiers inhabituels aux gestionnaires de sinistres.</p><p class="outil">Python, scikit-learn, Keras, SQL, SAS</p></a></li>
+      <li data-type="ds"><a class="tuile" href="projets/prediction-resiliation.html"><canvas data-forme="resiliation" aria-hidden="true"></canvas><h3>Prévoir les résiliations</h3><p>Repérer les clients sur le point de partir, assez tôt pour agir.</p><p class="outil">Python, SQL, R, SAS</p></a></li>
+      <li data-type="ds"><a class="tuile" href="projets/prevision-tresorerie.html"><canvas data-forme="prevision" aria-hidden="true"></canvas><h3>Anticiper la trésorerie et les crédits</h3><p>Des prévisions sur séries temporelles pour voir venir les volumes d'activité.</p><p class="outil">Python, SQL Developer, Alteryx</p></a></li>
+      <li data-type="bi"><a class="tuile" href="projets/parcours-clients.html"><canvas data-forme="parcours" aria-hidden="true"></canvas><h3>Suivre les parcours clients</h3><p>Des tableaux de bord marketing, du premier contact à la conversion.</p><p class="outil">MicroStrategy, SQL, Hive, Python</p></a></li>
+      <li data-type="bi"><a class="tuile" href="projets/pilotage-prevoyance.html"><canvas data-forme="prevoyance" aria-hidden="true"></canvas><h3>Piloter un portefeuille d'assurance</h3><p>Des reportings automatisés et des analyses de rentabilité pour la prévoyance.</p><p class="outil">Qlik Sense, SQL, Python, SAS, VBA</p></a></li>
+  </ul>
+  <p class="aparte">Les projets réalisés en mission sont confidentiels&nbsp;: leurs dessins sont des illustrations, pas des données de clients.</p>
+</section>
 
 <section class="bloc parcours" id="parcours">
-  <h2>Neuf ans de données, de l'actuariat à la data science</h2>
+  <h2>De l'actuariat à la data science</h2>
   <ul class="missions">
     <li><div><h3>Product owner et business analyst</h3><p class="quand">Conseil IT, depuis octobre 2026</p></div><div><div class="temps" aria-hidden="true"><i style="left:97.4%;width:2.6%"></i></div><p>Une application web de pilotage des contrats grands comptes, créée de zéro : recueil des besoins, maquette avec Claude, indicateurs et alertes sur les échéances.</p></div></li>
     <li><div><h3>Client delivery et actuariat</h3><p class="quand">Réassurance, février à septembre 2026</p></div><div><div class="temps" aria-hidden="true"><i style="left:90.3%;width:7.1%"></i></div><p>Relation client et modélisation des risques pour deux réassureurs, au Royaume-Uni et aux États-Unis. Mission entièrement en anglais.</p></div></li>
@@ -234,244 +66,11 @@ textarea:focus-visible, button:focus-visible { outline: 3px solid #0f6fb8; outli
 </section>
 
 <section class="bloc contact" id="contact">
-  <h2>Vos données sont en vrac&nbsp;? Parlons-en.</h2>
+  <h2>Un projet, une mission&nbsp;? Parlons-en.</h2>
   <p><a href="https://www.linkedin.com/in/daguima/">Écrire sur LinkedIn</a><a href="https://github.com/daguima2296">Voir mon GitHub</a></p>
 </section>
 </main>
-
-<script>
-(() => {
-  // Seulement des effectifs : aucun texte d'avis, aucun nom.
-  const DONNEES = "om,eu,8q,7b,4t,4i,3f,3g,2h,28,21,1v,1d,14,19,14,13,s,p,f,8,h,8,k,g,7,a,a,a,7,6,8,8,3,2,5,5,4,2,2,3,1,2,1,4,1,,,1,2,1,,,,,,,,,,,1,,1,v,j,r,i,l,c,g,d,e,b,e,g,8,7,6,3,9,a,c,5,5,2,4,3,7,4,2,,4,1,4,2,2,1,,1,1,,,,1,1,1,1,1,,,2,,,,,,,,,,,,,1,,2,,b,g,j,e,e,f,j,b,d,b,f,e,a,e,b,e,5,i,8,7,5,a,a,9,a,7,8,8,8,7,7,3,3,6,7,4,4,5,6,5,2,3,3,2,6,2,4,4,1,3,3,1,1,4,2,1,2,1,1,1,1,1,1,,1,,,2,,1,,,3,1,1,,2,1,1,1,1,1,2,1,,3,3,6,6,3,2,2,6,4,5,5,3,a,a,e,c,9,b,7,g,8,j,n,b,l,m,i,l,p,q,12,10,r,1c,11,1f,16,1e,1l,2y,30,47,6d,,,1,,,,,,2,1,,1,,2,1,1,1,2,4,,4,2,4,3,2,2,1,3,2,9,a,5,7,c,e,e,6,m,j,d,f,g,m,q,10,16,14,17,1k,1s,2o,22,2n,2a,33,3a,4y,4t,7p,9s,d7,kl,134,2ht,aj,5f,3e,2d,1e,20,1h,17,z,x,q,y,t,h,e,i,c,b,f,8,8,c,b,d,7,7,4,2,6,3,3,3,2,4,3,4,3,1,1,1,2,2,1,2,2,,2,,,,5,,2,1,,2,1,,,,,,,1,g,d,a,g,d,d,d,c,f,9,a,7,7,5,8,2,8,9,5,f,6,a,e,6,3,6,1,6,3,3,4,5,4,5,1,2,1,5,2,1,1,2,2,2,1,1,,1,1,1,2,,,,,,,,1,,,1,1,1,e,c,e,c,f,m,e,c,n,p,l,u,h,k,i,d,o,i,i,j,k,c,j,l,k,c,h,n,d,a,d,a,9,a,c,9,8,9,7,4,1,2,a,9,7,3,7,6,6,3,6,5,4,4,3,3,7,3,4,6,3,2,2,c,,,,,,,,,1,1,2,,1,,,2,3,1,2,2,2,,2,3,3,3,4,5,7,9,8,5,5,c,c,d,9,a,e,a,p,o,n,f,p,m,o,s,m,o,1p,s,u,1c,1d,1i,1m,26,1z,2l,35,4j,8d,fy,,,1,,,,1,,,,,,2,,,2,1,1,1,,,,1,3,1,2,1,3,4,2,4,5,4,8,4,8,8,d,9,f,8,c,b,d,i,h,s,m,n,13,2h,1a,19,1s,1s,2d,2n,35,4c,66,9q,g8,u6,27e,dt,9v,5p,4d,3e,31,22,2d,1u,1v,15,z,10,16,f,k,n,l,f,c,6,d,b,6,b,6,3,6,4,2,5,8,2,2,2,,1,2,2,1,5,1,2,,1,,1,1,1,2,1,,2,,2,,2,1,,,,2,1,,g,g,i,h,m,b,d,e,5,5,b,4,8,3,7,6,5,2,6,4,3,5,2,2,8,2,,1,4,1,1,3,2,1,1,3,,2,,1,4,,,,,2,,1,1,4,,,3,,,,,4,1,,,1,1,,7,b,8,7,4,d,b,b,b,9,7,b,f,f,8,a,i,g,i,f,5,a,f,k,l,h,d,d,f,i,e,8,c,8,8,c,8,9,c,b,9,8,9,a,b,a,4,1,7,5,6,3,6,3,8,5,3,4,3,2,2,4,1,8,,,1,,,1,,,1,,1,,,1,,1,1,2,1,2,2,2,,2,1,5,7,3,4,3,4,6,5,8,c,6,9,8,b,g,7,d,m,f,f,l,y,w,14,y,12,1d,1a,1g,1f,1v,2e,2p,31,3w,4l,67,88,a0,,,2,,,,,1,1,1,,1,1,1,1,1,3,2,1,,2,3,2,1,2,1,1,3,7,9,7,4,8,6,9,8,4,e,f,g,f,f,i,e,l,m,g,t,w,z,1e,1q,1g,1s,2i,2i,3j,38,4k,76,7z,cm,n8,19c,19r,n0,f8,9u,7w,5v,5a,3o,4d,2i,2p,2c,1q,1p,19,1e,13,13,p,l,l,n,j,b,f,e,8,7,a,9,d,6,8,8,1,2,3,2,2,1,1,1,1,1,,2,1,2,,1,1,2,,,,,,,,1,,,1,,1u,1r,1a,16,n,g,j,p,f,i,k,f,g,9,8,5,9,6,5,6,4,3,7,3,,1,5,2,5,1,3,1,1,4,2,,1,1,,3,1,,,,1,2,,,,,1,,,,,,,,1,,,,,,k,c,j,7,f,f,8,9,d,b,a,5,a,5,5,4,3,4,9,3,3,5,7,3,6,6,6,9,7,7,5,,4,1,4,2,3,2,,3,,6,1,,1,2,2,3,2,1,1,1,1,,3,3,,2,,,,1,1,3,1,,2,,1,,,,,,,2,,1,,,3,2,2,1,,4,5,2,1,3,1,,2,1,1,4,1,1,6,2,4,2,4,6,4,1,6,4,b,8,c,7,6,8,6,d,9,b,8,9,d,c,c,o,s,r,13,1l,,,,,,,,1,1,,1,,,2,,1,,3,2,4,2,1,4,3,3,3,3,1,3,8,6,4,4,6,7,9,6,6,6,9,b,c,9,4,a,k,g,i,k,k,j,s,m,r,12,z,16,1f,1s,1v,2y,37,4v,7r";
-  const COULEURS = [[1,.294,.243],[1,.561,.4],[.965,.804,.741],[.624,.839,.937],[.247,.69,1]];
-  const SITES = ["Rakuten", "Cdiscount", "Wish", "Amazon"];
-
-  const racine = document.documentElement, histoire = document.getElementById("histoire");
-  const scene = document.querySelector(".scene"), toile = document.querySelector("canvas");
-  const etapes = [...document.querySelectorAll(".etape")];
-  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const gl = toile.getContext("webgl", { antialias: false, alpha: false });
-  if (!gl) { racine.classList.add("simple"); return; }
-
-  // Effectifs par site (4), note (5) et tranche de probabilité (64), en base 36
-  const cases = DONNEES.split(",").map(x => x ? parseInt(x, 36) : 0), N = cases.reduce((x, y) => x + y, 0);
-  const note = new Uint8Array(N), site = new Uint8Array(N), proba = new Float32Array(N), hasard = new Float32Array(N);
-  let g = 12345; const alea = () => (g = (g * 16807) % 2147483647) / 2147483647;
-  const place = Uint32Array.from({ length: N }, (_, i) => i);
-  for (let i = N - 1; i > 0; i--) { const j = Math.floor(alea() * (i + 1)), x = place[i]; place[i] = place[j]; place[j] = x; }
-  let rg = 0;
-  cases.forEach((n, k) => { for (; n > 0; n--) {
-    const i = place[rg++]; site[i] = k / 320 | 0; note[i] = (k % 320) / 64 | 0; proba[i] = (k % 64 + alea()) / 64; hasard[i] = alea();
-  } });
-  const parNote = [0,0,0,0,0], parSite = [0,0,0,0], somme = [0,0,0,0];
-  for (let i = 0; i < N; i++) { parNote[note[i]]++; parSite[site[i]]++; somme[site[i]] += note[i] + 1; }
-  const tri = Uint32Array.from({ length: N }, (_, i) => i).sort((a, b) => note[a] - note[b]);
-
-  // ---- Shaders ----
-  const VS = `attribute vec2 a, b; attribute vec3 col; attribute float h;
-    uniform vec2 ecran, souris; uniform float t, temps, taille, flotte, dpr; varying vec3 c;
-    void main() {
-      float d = clamp(t * 1.55 - h * .55, 0., 1.); d = d * d * (3. - 2. * d);
-      vec2 p = mix(a, b, d), v = b - a;
-      p += vec2(-v.y, v.x) * sin(d * 3.14159) * .16 * (fract(h * 91.7) - .3);
-      float q = h * 628.; p += flotte * vec2(sin(temps * .6 + q), cos(temps * .5 + q * 1.7));
-      vec2 m = p - souris; float l = length(m) + .001;
-      p += m / l * pow(max(0., 1. - l / 110.), 2.) * 70.;
-      gl_Position = vec4(p.x / ecran.x * 2. - 1., 1. - p.y / ecran.y * 2., 0., 1.);
-      gl_PointSize = max(1., taille * dpr); c = col;
-    }`;
-  const FS = `precision mediump float; varying vec3 c; uniform float rond;
-    void main() { if (rond > .5 && length(gl_PointCoord - .5) > .5) discard; gl_FragColor = vec4(c, 1.); }`;
-  const prog = gl.createProgram();
-  for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
-    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s);
-  }
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { racine.classList.add("simple"); return; }
-  gl.useProgram(prog);
-  const U = {}; for (const n of ["ecran","souris","t","temps","taille","flotte","dpr","rond"]) U[n] = gl.getUniformLocation(prog, n);
-  const A = {}; for (const n of ["a","b","col","h"]) { A[n] = gl.getAttribLocation(prog, n); gl.enableVertexAttribArray(A[n]); }
-  const tampon = (data, nom, taille) => {
-    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-    if (nom) gl.vertexAttribPointer(A[nom], taille, gl.FLOAT, false, 0, 0); return b;
-  };
-  const col = new Float32Array(N * 3); for (let i = 0; i < N; i++) col.set(COULEURS[note[i]], i * 3);
-  tampon(col, "col", 3); tampon(hasard, "h", 1);
-
-  // ---- Repères ----
-  const nf = new Intl.NumberFormat("fr-FR"), reperes = [];
-  const repere = (e, gros, petit) => {
-    const d = document.createElement("div"); d.className = "repere"; d.innerHTML = `<b>${gros}</b>${petit}`;
-    scene.append(d); reperes.push({ e, d }); return d;
-  };
-  const rNotes = parNote.map((n, k) => repere(2, (k + 1) + " ★", nf.format(n)));
-  const rSites = SITES.map((s, k) => repere(3, s, (somme[k] / parSite[k]).toFixed(1).replace(".", ",") + " sur 5"));
-  const rProba = [repere(4, "Pas satisfait", "selon le modèle"), repere(4, "Satisfait", "selon le modèle")];
-  const poser = (d, x, y) => { d.style.left = x + "px"; d.style.top = y + "px"; };
-
-  // ---- Dispositions ----
-  let L = 0, H = 0, dpr = 1, tampons = [], tailles = [];
-  function disposer() {
-    L = scene.clientWidth; H = scene.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
-    toile.width = L * dpr; toile.height = H * dpr; gl.viewport(0, 0, toile.width, toile.height);
-    const etroit = L <= 820, m = Math.min(72, Math.max(20, L * .045));
-    // Zone réservée au graphique
-    const z = etroit ? { x: m, y: H * .47, l: L - 2 * m, h: H * .53 - 64 } : { x: L * .43, y: H * .14, l: L * .57 - m, h: H * .72 };
-    const pos = [];
-
-    { // 0. Le prénom, rempli de gauche à droite par note croissante
-      const P = new Float32Array(N * 2), c = document.createElement("canvas"), x = c.getContext("2d", { willReadFrequently: true });
-      const W = c.width = Math.round((L - 2 * m) * 2);
-      const police = s => { x.font = `900 ${s}px "Mona Sans Variable"`; if ("fontStretch" in x) x.fontStretch = "expanded"; };
-      police(200); let s = 200 * W / x.measureText("Daniela").width * .99;
-      s = Math.min(s, H * .62 * 2);
-      c.height = Math.ceil(s * 1.05); police(s); x.textBaseline = "alphabetic";
-      x.fillText("Daniela", 0, s * .86);
-      const px = x.getImageData(0, 0, W, c.height).data, pleins = [];
-      for (let i = 3, k = 0; i < px.length; i += 4, k++) if (px[i] > 128) pleins.push(k);
-      const haut = etroit ? H * .3 - c.height / 4 : Math.max(70, H * .4 - c.height / 4);
-      const tirage = new Float64Array(N);
-      for (let i = 0; i < N; i++) tirage[i] = pleins[Math.floor((i + alea()) / N * pleins.length)] ?? 0;
-      const flou = k => (k % W) + (alea() - .5) * W * .16;
-      const ordre = Array.from(tirage, k => [flou(k), k]).sort((a, b) => a[0] - b[0]);
-      for (let j = 0; j < N; j++) {
-        const i = tri[j], k = ordre[j][1];
-        P[2*i] = m + ((k % W) + alea()) / 2; P[2*i+1] = haut + (Math.floor(k / W) + alea()) / 2;
-      }
-      pos.push(P); tailles[0] = etroit ? 1 : Math.max(1.3, Math.min(2.1, L / 800));
-    }
-    { // 1. Le désordre
-      const P = new Float32Array(N * 2), cx = z.x + z.l / 2, cy = z.y + z.h / 2;
-      for (let i = 0; i < N; i++) {
-        const r = Math.pow(alea(), .62), a = alea() * 6.2832;
-        P[2*i] = cx + Math.cos(a) * r * z.l * .56; P[2*i+1] = cy + Math.sin(a) * r * z.h * .62;
-      }
-      pos.push(P); tailles[1] = etroit ? 1.2 : 1.8;
-    }
-    { // 2. Une colonne par note, un point par avis
-      const P = new Float32Array(N * 2), ec = z.l / 5, lc = ec * .84, bas = z.y + z.h, h = z.h - 8;
-      const pas = Math.sqrt(lc * h / Math.max(...parNote)), nc = Math.floor(lc / pas), rang = [0,0,0,0,0];
-      for (let i = 0; i < N; i++) {
-        const k = note[i], r = rang[k]++;
-        P[2*i] = z.x + k * ec + (ec - lc) / 2 + (r % nc + alea()) * pas; P[2*i+1] = bas - (Math.floor(r / nc) + alea()) * pas;
-      }
-      pos.push(P); tailles[2] = Math.max(1, pas * .8);
-      rNotes.forEach((d, k) => poser(d, z.x + (k + .5) * ec, bas + 10));
-    }
-    { // 3. Un disque par site, surface proportionnelle au nombre d'avis, rouge au centre
-      const P = new Float32Array(N * 2), lib = etroit ? 38 : 56, ch = z.h / 2, cl = z.l / 2;
-      const rMax = Math.min(cl * .47, (ch - lib) / 2), pas = rMax / Math.sqrt(Math.max(...parSite)), rang = [0,0,0,0];
-      for (let j = 0; j < N; j++) {
-        const i = tri[j], k = site[i], n = rang[k]++, r = pas * Math.sqrt(n + .5), a = n * 2.399963;
-        P[2*i] = z.x + (k % 2 + .5) * cl + Math.cos(a) * r + (alea() - .5) * pas; P[2*i+1] = z.y + Math.floor(k / 2) * ch + rMax + Math.sin(a) * r + (alea() - .5) * pas;
-      }
-      pos.push(P); tailles[3] = Math.max(1, pas * 1.35);
-      rSites.forEach((d, k) => poser(d, z.x + (k % 2 + .5) * cl, z.y + Math.floor(k / 2) * ch + rMax + pas * Math.sqrt(parSite[k]) + 5));
-    }
-    { // 4. Position horizontale = probabilité prédite ; épaisseur = densité (échelle racine)
-      const P = new Float32Array(N * 2), B = 48, dens = new Float32Array(B + 1), cy = z.y + z.h / 2;
-      for (let i = 0; i < N; i++) dens[Math.min(B - 1, Math.floor(proba[i] * B))]++;
-      const max = Math.sqrt(Math.max(...dens)), ep = k => Math.sqrt(dens[Math.max(0, Math.min(B - 1, k))]) / max;
-      for (let i = 0; i < N; i++) {
-        const u = proba[i] * B - .5, k = Math.floor(u), e = ep(k) + (ep(k + 1) - ep(k)) * (u - k);
-        P[2*i] = z.x + (proba[i] + (alea() - .5) / 60) * z.l;
-        P[2*i+1] = cy + (alea() + alea() - 1) * e * z.h * .47;
-      }
-      pos.push(P); tailles[4] = etroit ? 1.3 : 1.9;
-      poser(rProba[0], z.x + z.l * .14, z.y + z.h + 6); poser(rProba[1], z.x + z.l * .86, z.y + z.h + 6);
-    }
-    tampons.forEach(b => gl.deleteBuffer(b)); tampons = pos.map(p => tampon(p));
-  }
-
-  // ---- Défilement et rendu ----
-  const borne = v => Math.max(0, Math.min(1, v)), FLOTTE = [.5, 9, 0, 0, .6];
-  let sx = -999, sy = -999, debut = 0, pret = false, actif = false, visible = true;
-  addEventListener("pointermove", e => { if (e.pointerType === "mouse") { sx = e.clientX; sy = e.clientY; } });
-  racine.addEventListener("pointerleave", () => { sx = sy = -999; });
-
-  function image(ms) {
-    actif = false; if (!pret) return;
-    const r = histoire.getBoundingClientRect(), course = r.height - H;
-    const p = borne(-r.top / course) * 4.35, e = Math.min(3, Math.floor(p));
-    let a = e, b = e + 1, t = p >= 4 ? 1 : borne((p - e - .22) / .6);
-    if (calme) t = t > .5 ? 1 : 0;
-    const intro = calme ? 1 : borne((ms - debut) / 2400);
-    if (intro < 1 && p < .2) { a = 1; b = 0; t = intro; }
-    const mix = (tab) => tab[a] + (tab[b] - tab[a]) * t;
-    gl.clearColor(.1804, .0235, .098, 1); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.bindBuffer(gl.ARRAY_BUFFER, tampons[a]); gl.vertexAttribPointer(A.a, 2, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, tampons[b]); gl.vertexAttribPointer(A.b, 2, gl.FLOAT, false, 0, 0);
-    const taille = mix(tailles);
-    gl.uniform2f(U.ecran, L, H); gl.uniform2f(U.souris, calme ? -999 : sx, sy - Math.min(0, r.bottom - H));
-    gl.uniform1f(U.t, t); gl.uniform1f(U.temps, calme ? 0 : ms / 1000); gl.uniform1f(U.dpr, dpr);
-    gl.uniform1f(U.taille, taille); gl.uniform1f(U.rond, taille * dpr > 2.6 ? 1 : 0); gl.uniform1f(U.flotte, calme ? 0 : mix(FLOTTE));
-    gl.drawArrays(gl.POINTS, 0, N);
-    const voir = (el, k, demi) => {
-      const ecart = k === 4 && p > 4 ? 0 : Math.abs(p - k), o = borne((demi - ecart) / .13);
-      el.style.opacity = o; el.style.visibility = o ? "visible" : "hidden";
-    };
-    etapes.forEach((el, k) => voir(el, k, .48));
-    reperes.forEach(({ e, d }) => voir(d, e, .3));
-    if (visible && !calme) demander();
-  }
-  const demander = () => { if (!actif) { actif = true; requestAnimationFrame(image); } };
-  addEventListener("scroll", demander, { passive: true });
-  new IntersectionObserver(([x]) => { visible = x.isIntersecting; if (visible) demander(); }).observe(scene);
-  let minuteur; addEventListener("resize", () => {
-    clearTimeout(minuteur); minuteur = setTimeout(() => {
-      if (scene.clientWidth !== L || Math.abs(scene.clientHeight - H) > 2) { disposer(); demander(); }
-    }, 120);
-  });
-  toile.addEventListener("webglcontextlost", () => racine.classList.add("simple"));
-  document.fonts.load('900 100px "Mona Sans Variable"', "Daniela").finally(() => { disposer(); pret = true; debut = performance.now(); demander(); });
-})();
-</script>
-<script>
-(() => {
-  // Régression logistique sur TF-IDF : mot:idf:poids (× 10), "!" = mot nié, "+" = deux mots de suite
-  const MODELE = "-0.021 toujours:34:28 rapide:39:48 tres:26:13 amazon:34:-30 arnaque:49:-69 non:42:-30 merci:39:42 bien:31:25 parfait:47:53 plus:32:-19 bon:36:21 fuir:52:-64 ne:29:-19 je+recommande:46:49 de:19:-7 super:46:39 que:27:9 je:23:5 excellent:53:53 serieux:46:34 toujours+pas:53:-51 mais:32:-13 rapidement:50:45 mois:44:-33 facile:52:37 satisfaite:45:35 impossible:50:-34 pas:25:-9 tout:36:14 !probleme:47:39 top:50:39 trouve:44:31 !decu:56:54 tres+bon:45:31 ils:39:-16 decu:52:-36 bonne:44:23 choix:45:28 qui:32:-13 adore:56:48 attention:50:-26 conforme:52:34 pire:58:-49 colis:39:-13 eviter:55:-40 des:27:-7 efficace:52:35 recommande:43:24 tres+satisfaite:54:41 une:29:-7 nul:58:-45 au+top:56:38 deconseille:59:-48 tres+bien:44:26 bravo:58:40 mauvaise:53:-27 reactif:55:35 un+peu:51:28 me:35:-15 impeccable:63:49 contente:54:37 eu:48:25 compte:45:-13 le:24:-5 jamais:35:-18 mon+compte:52:-39 !soucis:56:39 deplorable:62:-48 frais:46:-13 !decue:62:60 rien+!a:48:28 prix:36:12 commande+un:50:-20 suis:35:5 on:35:-8 tres+decu:62:-38 lamentable:64:-48 satisfait+de:55:33 fuyez:61:-44 disant:53:-32 vous:36:-8 voleurs:56:-38 se:40:-14 alors:45:-16 honte:59:-36 trop:47:-19 escrocs:64:-48 incompetent:64:-46 ecoute:58:33 prime:49:-16 reactivite:62:40 satisfait:44:17 mediocre:68:-47 plus+jamais:58:-33 honteux:64:-40 argent:53:-24 et:21:3 vol:62:-37 rembourse:47:17 il:32:-6 payer:54:-15 rapidite:57:35 tres+satisfait:53:32 jours:44:-19 on+me:53:-25 rapides:65:40 pour:27:1 confiance:55:23 meilleur:61:32 aucune:48:-22 quelques:51:13 moins:50:-16 de+choix:60:27 mauvais:57:-26 livreur:54:-23 mettre:58:-19 jamais+!decu:63:34 ce:31:1 rarement:66:36 livraison:32:-4 meme+pas:56:-28 aime:54:21 voleur:65:-41 decue:60:-25 on+peut:61:28 site:29:5 toujours+rien:61:-33 inadmissible:63:-36 alors+que:51:-22 achat:41:7 avec:33:7 fois:40:-8 et+livraison:62:28 ans:52:19 !recu:47:-8 est+plus:60:-29 bloque:60:-29 est:25:-3 satisfaction:63:34 suivi:49:12 telephone:47:-15 !eu:51:13 je+deconseille:63:-32 dans:36:3 escroquerie:65:-36 personne:54:-17 qu+ils:51:-18 !eu+!de:55:17 ai+commande:46:-13 plaisir:69:37 suis+satisfait:66:35 je+ai:40:6 interessant:61:25 !a:39:4 faux:65:-32 zero:67:-36 cette:46:-9 euros:50:-17 tres+mauvaise:64:-30 bonnes:61:27 regle:62:27 pour+un:52:-13 indique:58:-22 refuse:57:-28 qualite:42:10 qu:37:6 meme+si:61:21 part:48:5 !dire:54:18 inexistant:68:-39 !que:53:-14 me+dit:56:-21 ete:39:9 je+ne:40:8 un:25:-5 au:34:-6 dans+les:50:21 bons:57:18 content:58:25 toutes:55:14 mes:40:9 derniere:54:-19 boite:58:-26 pas+!de:43:-3 mail:50:-19 abonnement:59:-22 livres:52:15 jamais+!eu:54:18 du:32:-4 preleve:65:-30 tres+mauvais:69:-34 aucun+!probleme:58:24 catastrophique:69:-35 la+commande:49:10 la+date:60:21 excellente:67:37 des+voleurs:61:-26 semaine:56:-16 facilite:63:32 malhonnete:67:-30 service+client:39:-8 recommande+pas:69:-37 !souci:64:38 apprecie:67:33 il+faut:51:10 juste:53:9 le+colis:51:9 rakuten+est:57:19 sur:30:0 est+arrive:64:19 toujours+en:69:-33 scandaleux:69:-33 ne+recommande:67:-36 prelevement:68:-32 tout+est:54:20 recommander:65:29 perdu:57:-21 etait:44:-8 site+serieux:64:24 merci+wish:63:25 etais:59:-19 application:62:24 !commande:57:-16 semaines:56:-20 mauvaise+qualite:68:-29 catastrophe:69:-35 annule:60:-18 fini:64:-33 produits:39:8 vite:59:15 passe:45:-6 je+trouve:54:-18 transaction:60:19 simple:56:13 cote:63:-22 votre:45:-9 chaque:53:11 en+cas:55:15 tres+decue:69:-30 on+ne:56:11 equipe:64:26 grosse:62:-21 limite:68:-30 pas+!le:55:-14 envoye:55:-13 achete+un:58:-17 pendant:61:-18 plainte:60:-22 reference:68:25 problemes:53:-10 rakuten+pour:64:22 rapide+et:51:13 tres+serieux:64:27 annulee:64:-24 articles:41:3 petit:56:15 de+qualite:62:21 on+vous:64:-25 le+probleme:60:16 mes+achats:57:17 ce+site:43:-10 !reponse:57:-16 decevant:73:-35 !du:51:-12 quand+je:64:15 bref:54:-16 fidele:61:15 moins+cher:67:25 conformes:64:24 dessus:65:-17 les+delais:55:11 vais:53:-12 !problemes:64:32 son:50:7 ai:28:-8 competitifs:69:30 resolu:65:24 reception:55:15 !plus:60:-10 satisfaisant:71:33 la+meme:62:-24 de+mon:51:10 ai+toujours:55:-3 !ne:58:-20 choix+de:62:19 le+vendeur:46:5 temps:44:8 !remboursement:58:-16 tres+reactif:63:24 qualite+prix:57:17 une+honte:63:-23 20:57:-18 manque+de:67:-20 rien+!recu:62:-23 12:58:-23 ils+sont:58:17 soucis:57:15 tant+que:65:-16 meilleurs:69:25 seul:55:16 decembre:61:-24 mal:60:-17 etre:43:-7 ma+carte:66:-28 galere:69:-30 pour+des:61:-14 utilise:60:19 achats:47:15 arnaqueurs:72:-34 attends+toujours:69:-31 ai+achete:53:-9 faire:41:-5 sur+un:60:-19 paye:53:-12 et+la:50:-6 tres+contente:62:21 inacceptable:73:-32 attentes:67:25 debite:63:-23 sav:49:-9 !sur:50:-9 amazone:63:-22 tres+bonne:57:21 annees:50:11 de+la:40:-10 chez+amazon:57:-13 pu:61:12 trouver:56:10 prix+tres:62:25 tres+rapide:61:16 aucun+!soucis:69:27 !apres:71:-23 voila:60:-17 recevoir:55:-8 !surprise:74:36 probleme:42:-3 !au:59:-17 dit:49:-13 large:65:23 jour:49:-14 ete+rembourse:67:21 cool:73:29 facilement:70:25 laisse:60:-17 serieuse:72:29 sites:58:8 apres:39:-5 pour+moi:56:11 recu:42:-2 mars:67:-23 peu:46:-6 amazon+ne:64:-19 si+vous:56:-15 instant:61:21 et+de:51:12 efficacite:67:26 gros:59:-14 toujours+satisfait:67:24 valider:75:-32 un+bon:59:11 !mon:56:-19 ai+jamais:49:18 moyen:68:-21 !de:34:-4 !a+!dire:56:17 la+livraison:47:8 !d:50:-7 satisfait+du:69:25 resultat:65:-20 !cher:63:16 arnaques:72:-30 mai:63:-25 le+site:45:-6 livraison+rapide:53:8 livraisons:52:-7 dit+que:59:-16 nickel:69:24 casse:64:-18 laisser:67:-25 eu+un:62:20 je+demande:64:-25 pour+instant:63:20 livraison+est:60:10 donc:42:-10 via:59:-12 comme:42:10 je+commande:48:16 cliente+depuis:66:16 octobre:70:-30 dommage+que:64:15 avril:66:-25 fuire:75:-35 perte:68:-25 livreurs:60:-16 baisse:76:-31 me+demande:59:-16 un+vendeur:59:10 est+de:59:-17 juillet:66:-25 pas+!serieux:66:-30 carton:69:-23 annee:64:16 escroc:73:-30 ai+pu:68:22 quoi:56:-17 contacter:57:-20 donne:57:9 se+sont:67:19 toujours+bien:69:26 avant:49:-10 parfaitement:67:25 mais+il:64:-13 achat+un:66:-19 !mettre:70:-31 non+conforme:69:-25 vos:53:-9 horrible:77:-34 satisfaisante:75:32 beaucoup+de:52:-8 exemple:64:15 mauvaise+experience:66:-18 de+remboursement:60:-13 aucun:43:-14 la:26:1 certains+vendeurs:74:27 parfaite:71:30 !se:65:17 tres+content:66:20 clair:65:24 le+meilleur:67:21 !un:54:-6 que+ce:57:-7 demande+de:56:-14 bon+suivi:71:26 honnete:69:22 ai+trouve:68:21 vendeurs:48:-2 rapport:55:7 genial:68:25 encore:50:-10 leurs:54:-11 pourtant:60:-14 ne+fonctionne:64:-22 attendre:56:-11 envois:65:14 fonctionne:58:7 facture:65:-17 que+les:54:-7 suis+une:73:22 en+plus:53:1 dvd:69:18 ce+que:50:12 aujourd:55:-18 peu+long:70:18 qui+ne:50:7 deroule:74:24 agreable:68:25 correspond:63:8 en+temps:64:15 un+iphone:68:-19 et+le:49:4 jamais+!recu:57:-19 ai+ete:57:10 dont:58:13 ouvert:68:-19 !une:59:-10 ecran:68:-19 depuis+le:61:-15 recommande+ce:67:19 ai+deja:68:23 incompetents:71:-25 appels:64:-19 faire+attention:76:29 ne+pas:53:3 ci:56:8 un+tres:66:23 raisonnable:73:24 ils+ne:55:-12 et+si:67:15 chose:57:9 commandez:68:-25 les+clients:66:-17 bien+et:65:15 que+ca:65:-13 bemol:67:20 le+livreur:59:-12 final:63:-11 incapable:72:-31 mes+attentes:71:24 au+final:64:-13 tous:47:3 quel:66:-17 devait:65:-18 commission:70:-20 site+pour:65:20 quand+on:61:7 retourne:62:-14 bonne+experience:65:16 au+prix:70:-23 aucune+!reponse:65:-15 wish+je:70:20 termine:70:-25 cause:61:11 mensonge:78:-26 sans+!probleme:63:9 fait+le:70:19 ainsi+que:66:21 vendeur:39:-2 toujours+tres:66:21 jamais+!de:64:18 deception:70:-21 merci+rakuten:71:22 voulu:66:-19 !voir:71:-32 le+pire:69:-17 ras:62:17 une+semaine:64:-14 plusieurs+commandes:69:17 quelque:65:14 bug:76:-26 de+serieux:75:-25 vente:46:2 permet:65:21 chez+eux:56:-11 description:60:17 pour+les:50:6 ai+pas:51:-6 beaucoup:44:8 une+erreur:67:9 utilisation:62:13 faire+rembourser:62:-18 ce+jour:58:16 un+probleme:54:7 ni:55:-13 de+leur:59:-15 complique:68:-18 vole:67:-16 grand:56:13 on+est:62:9 !le:44:-3 travail:67:15 19:66:-15 plusieurs:44:-2 !redire:62:23 petits:62:12 en+ligne:57:14 respectes:69:16 trois:65:-15 coute:71:-18 achete+une:69:-21 marque:65:-14 !sur+!ce:68:-23 grace:68:17 est+jamais:65:-10 !livre:61:-13 de+votre:60:7 pas+!que:74:-23 aurais:64:-15 derniere+fois:69:-19 mon:35:3 ans+que:70:17 soit+disant:62:-16 rencontre:70:19 bien+emballe:70:21 de+ne:61:6 confirme:64:-14 devenu:69:-20 retourner:65:-18 continuez:73:24 est+tres:53:11 prevue:64:12 prix+et:62:12 inefficace:79:-30 de+rakuten:52:11 cb:70:-19 les+plus:75:18 euro:70:-18 malhonnetes:73:-24 meilleur+site:72:22 et+je:46:5 inutile:75:-24 dire:52:6 utile:76:27 me+faire:62:-13 rien:37:-11 vendu:61:-9 mes+commandes:58:12 vetements:66:-9 refus:72:-25 volonte:64:-4 le+meme:60:-12 ferme:69:-18 superbe:78:27 interessants:64:17 incompetence:72:-21 devient:69:-21 long+mais:76:20 mais+pas:63:7 respecte:62:7 du+colis:65:10 mensongere:72:-32 fiable:59:15 bon+etat:62:20 !savoir:69:-16 iphone:62:-13 abordable:76:23 maison:71:20 ne+respecte:73:-24 de+commandes:69:13 passee+le:70:-24 commande+une:61:-17 simple+et:71:22 francais:61:14 bien+recu:66:14 rare:72:21 soit:48:9 supprime:72:-24 tres+long:74:-19 ma+part:63:16 et+ai:56:7 ecrit:66:-15 mauvaises:72:-14 commanderai:66:-23 une+entreprise:72:-16 present:61:14 !5:80:30 employes:77:-22 plus+cher:65:-13 annees+que:68:8 rakuten+ne:68:-15 la+garantie:64:-19 mois+et:66:-15 adore+wish:72:18 envoi:52:6 !pu:69:-24 commande:28:-4 et+des:57:9 etoile:61:-14 professionnalisme:69:15 !garantie:74:-21 rembourse+pas:74:-33 relances:71:-18 moque:72:-24 la+poste:59:14 remercie:68:20 repond+pas:69:-24 pas+!la:57:-5 18:66:-18 pirate:74:-21 coup:58:-13 une+mauvaise:75:18 plus+tard:61:10 prendre:60:-13 performant:76:22 apple:74:-19 toujours+satisfaite:65:17 commandes:42:2 retrouve:64:7 colis+est:61:-12 conseille:65:18 !de+!remboursement:66:-12 content+de:67:15 et+en:53:6 nez:67:-22 !moyen:68:-22 !frais:68:16 beaucoup+trop:73:-23 bonjour:48:-6 panne:65:-17 sans:40:-2 que+mon:63:-15 desagreable:75:-21 ne+peut:60:-11 minable:76:-24 cependant:66:14 en+charge:66:22 jusqu+au:71:-23 qui+etait:67:11 ok:60:12 pitoyable:76:-26 la+derniere:66:-15 annonce:58:-7 absolument:59:-16 commande+rapide:75:22 du+vol:70:-19 plusieurs+annees:64:18 !les:49:-2 varies:76:22 depuis:38:6 recommande+vivement:66:16 ai+recu:52:4 par:35:-2 et+autre:76:-20 achetez:65:-22 sympa:70:21 satisfait+des:69:20 bannir:78:-26 produits+que:71:18 vend:70:-16 qui+est:50:6".split(" "), biais = +MODELE.shift(), poids = new Map();
-  for (const m of MODELE) { const [k, i, w] = m.split(":"); poids.set(k, [i / 10, w / 10]); }
-  const NEG = new Set(["pas", "jamais", "aucun", "aucune", "sans", "rien", "ni", "guere"]);
-  const nu = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-
-  function lire(texte) {
-    const t = texte.normalize("NFC"), jetons = []; let k = 0;
-    for (const m of t.matchAll(/[\p{L}\p{N}]+|[.!?,;:]/gu)) {
-      const w = nu(m[0]);
-      if (/^[.!?,;:]$/.test(w)) { k = 0; continue; }
-      let j = w; if (k && !NEG.has(w)) { j = "!" + w; k--; }
-      if (NEG.has(w)) k = 3;
-      if (j.length > 1) jetons.push({ j, a: m.index, b: m.index + m[0].length, c: 0 });
-    }
-    const traits = new Map(), noter = (f, ou) => { if (poids.has(f)) traits.has(f) ? traits.get(f).push(ou) : traits.set(f, [ou]); };
-    jetons.forEach((x, i) => { noter(x.j, [i]); if (i) noter(jetons[i - 1].j + "+" + x.j, [i - 1, i]); });
-    let norme = 0; for (const [f, o] of traits) norme += ((1 + Math.log(o.length)) * poids.get(f)[0]) ** 2;
-    norme = Math.sqrt(norme) || 1; let z = biais;
-    for (const [f, o] of traits) {
-      const [idf, w] = poids.get(f), c = (1 + Math.log(o.length)) * idf / norme * w; z += c;
-      for (const ou of o) for (const i of ou) jetons[i].c += c / o.length / ou.length;
-    }
-    return { p: 1 / (1 + Math.exp(-z)), jetons, t, vide: !traits.size };
-  }
-  window.lireAvis = lire;
-
-  const champ = document.getElementById("avis"), $ = s => document.querySelector(s);
-  function afficher() {
-    const { p, jetons, t, vide } = lire(champ.value), n = Math.round(p * 100);
-    $(".verdict").textContent = vide ? "Écrivez quelques mots de plus" : p > .6 ? `Satisfait, à ${n} %` : p < .4 ? `Pas satisfait, à ${100 - n} %` : "Le modèle hésite";
-    $(".jauge i").style.left = (vide ? 50 : 1 + n * .98) + "%";
-    const zone = $(".mots"); zone.textContent = ""; let fin = 0;
-    for (const x of jetons) {
-      zone.append(t.slice(fin, x.a)); const e = document.createElement("span"); e.textContent = t.slice(x.a, x.b);
-      const f = Math.min(.85, Math.abs(x.c) / 2.2); if (f > .05) e.style.background = x.c > 0 ? `rgba(63,176,255,${f})` : `rgba(255,75,62,${f})`;
-      zone.append(e); fin = x.b;
-    }
-    zone.append(t.slice(fin));
-  }
-  champ.addEventListener("input", afficher);
-  document.querySelectorAll(".exemples button").forEach(b => b.addEventListener("click", () => { champ.value = b.textContent; afficher(); }));
-  afficher();
-})();
-</script>
+<script src="assets/avis.js"></script>
+<script src="assets/points.js"></script>
 </body>
 </html>

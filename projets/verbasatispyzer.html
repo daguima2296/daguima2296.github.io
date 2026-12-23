@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lire 41 000 avis clients | Daniela</title>
+<meta name="description" content="Un modèle qui estime si un client est satisfait et montre les mots qui comptent. À essayer en direct.">
+<meta name="theme-color" content="#2e0619">
+<link rel="preload" href="../assets/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="moi" href="../">Daniela</a>
+  <nav aria-label="Navigation principale"><a href="../#projets" aria-current="true">Projets</a><a href="../#parcours">Parcours</a><a href="../#contact">Contact</a></nav>
+</header>
+<main id="contenu">
+<div class="ouverture">
+  <a class="retour" href="../#projets">Tous les projets</a>
+  <h1>Lire 41&nbsp;000 avis clients</h1>
+  <div><p class="fort">Un modèle qui estime si un client est satisfait et montre les mots qui comptent. À essayer en direct.</p><p class="quand">Projet personnel</p><p class="quand">Python, scikit-learn</p></div>
+</div>
+<div class="clair"><section class="bloc" id="demo">
+    <div class="essai" style="margin-top:0">
+      <div>
+        <h3>À vous d'écrire un avis</h3>
+        <label for="avis">Le modèle le lit pendant que vous tapez.</label>
+        <textarea id="avis" rows="4" maxlength="600" spellcheck="false">Livraison rapide, mais le produit ne fonctionne pas et le service client ne répond jamais.</textarea>
+        <div class="exemples"><button type="button">Je n'ai pas été déçue, je recommande</button><button type="button">Aucun remboursement après deux mois</button><button type="button">J'adore quand mon colis arrive en retard</button></div>
+      </div>
+      <div class="lecture">
+        <p class="verdict" aria-live="polite"></p>
+        <div class="jauge" aria-hidden="true"><i></i></div>
+        <p class="mots" aria-hidden="true"></p>
+        <p class="legende">En bleu, les mots qui tirent vers «&nbsp;satisfait&nbsp;», en rouge vers «&nbsp;pas satisfait&nbsp;». L'ironie lui échappe encore. C'est une version allégée du modèle, qui tourne dans votre navigateur&nbsp;: rien n'est envoyé.</p>
+      </div>
+    </div>
+</section></div>
+<section id="histoire" data-debut="1" data-fin="4" aria-label="Les avis, du désordre au modèle">
+  <div class="scene">
+    <canvas aria-hidden="true"></canvas>
+    <div class="etape" data-e="1">
+      <h2>Au départ, tout est mélangé</h2>
+      <p>J'ai collecté ces avis sur Trustpilot, pour quatre sites d'e-commerce, de 2018 à mars 2023.</p>
+      <p class="note">Il a fallu écarter les textes qui n'étaient pas en français, les robots et les codes promo, puis remettre au même format des dates comme «&nbsp;il y a 2 jours&nbsp;».</p>
+    </div>
+
+    <div class="etape" data-e="2">
+      <h2>On écrit quand on adore ou quand on déteste</h2>
+      <p>77&nbsp;% des avis donnent 1 ou 5 étoiles. Toutes les autres notes se partagent le reste.</p>
+      <p class="note">Une moyenne cacherait ces deux publics. Je regarde donc toujours la répartition avant la moyenne.</p>
+    </div>
+
+    <div class="etape" data-e="3">
+      <h2>La même question, quatre réponses</h2>
+      <p>Chez Amazon, le rouge domine&nbsp;: 2,0 sur 5 en moyenne. Chez Cdiscount, c'est 4,1.</p>
+      <p class="note">Ces notes décrivent les clients qui écrivent sur Trustpilot, pas tous les clients de ces sites.</p>
+    </div>
+
+    <div class="etape" data-e="4">
+      <h2>Puis un modèle lit le texte</h2>
+      <p>Il ne voit que les mots, et estime si le client est satisfait. Un point rouge à droite, c'est une erreur.</p>
+      <p class="note">Il a raison sur 97&nbsp;% de cette base, mais il en connaissait déjà une partie. Sur des avis jamais vus&nbsp;: 91&nbsp;%. C'est ce chiffre que je retiens.</p>
+    </div>
+    <a class="passer" href="#correction">Passer l'animation</a>
+  </div>
+</section>
+<div class="clair"><section class="bloc" id="correction">
+    <h2>Le nettoyage effaçait le mot «&nbsp;pas&nbsp;»</h2>
+    <div class="grille">
+      <div>
+        <p class="fort">En 2023, j'ai créé VerbaSatisPyzer pour prédire la satisfaction d'un client à partir de son avis. En le reprenant en 2026 avec l'aide de Claude, j'ai trouvé une erreur classique.</p>
+        <p>Le nettoyage du texte retirait les petits mots jugés inutiles, dont «&nbsp;ne&nbsp;» et «&nbsp;pas&nbsp;». Un tiers des avis en contiennent. «&nbsp;Je ne suis pas satisfait&nbsp;» devenait «&nbsp;satisfait&nbsp;».</p>
+        <p>La nouvelle version garde la négation et la rattache aux mots qui suivent. Le modèle reste une régression logistique&nbsp;: rapide, et facile à expliquer à un métier.</p>
+        <p class="legende">Python, scikit-learn, spaCy, Keras et Streamlit en 2023. Python et scikit-learn en 2026.</p>
+        <p class="code"><a href="https://github.com/daguima2296/verbasatispyzer-v2">Voir le code de VerbaSatisPyzer</a></p>
+      </div>
+      <div>
+        <h3 class="mesure">Clients insatisfaits repérés</h3>
+        <ul class="barres">
+          <li class="base"><div class="nom"><span>Recette de 2023</span><span class="val">86&nbsp;%</span></div><div class="piste"><i style="width:86%"></i></div></li>
+          <li><div class="nom"><span>Version de 2026</span><span class="val">92&nbsp;%</span></div><div class="piste"><i style="width:92%"></i></div></li>
+        </ul>
+        <h3 class="mesure">Avis bien classés</h3>
+        <ul class="barres">
+          <li class="base"><div class="nom"><span>Toujours répondre «&nbsp;satisfait&nbsp;»</span><span class="val">66&nbsp;%</span></div><div class="piste"><i style="width:66%"></i></div></li>
+          <li class="base"><div class="nom"><span>Recette de 2023</span><span class="val">91&nbsp;%</span></div><div class="piste"><i style="width:91%"></i></div></li>
+          <li><div class="nom"><span>Version de 2026</span><span class="val">93&nbsp;%</span></div><div class="piste"><i style="width:93%"></i></div></li>
+        </ul>
+        <p class="legende">Même découpage pour les deux recettes, testées sur 6&nbsp;969 avis jamais vus. La version de 2026 apprend aussi sur les titres.</p>
+      </div>
+    </div>
+
+</section></div>
+<div class="voisins"><a href="../#projets">Tous les projets</a><a href="usage-rapports.html">Projet suivant&nbsp;: Quels rapports sont vraiment consultés&nbsp;?</a></div>
+<section class="bloc contact" id="contact">
+  <h2>Un projet, une mission&nbsp;? Parlons-en.</h2>
+  <p><a href="https://www.linkedin.com/in/daguima/">Écrire sur LinkedIn</a><a href="https://github.com/daguima2296">Voir mon GitHub</a></p>
+</section>
+</main>
+<script src="../assets/avis.js"></script>
+<script src="../assets/demo.js"></script>
+</body>
+</html>
