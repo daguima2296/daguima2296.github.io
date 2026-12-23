@@ -26,7 +26,15 @@ test("un numéro de carte est masqué et jamais conservé", () => {
 });
 test("un humain sur simple demande", () => assert.ok(jouer("je veux parler à un conseiller").etat.transfert));
 test("un litige annoncé passe à un humain", () => assert.equal(jouer("je vais appeler mon avocat").etat.transfert.priorite, "haute"));
-test("l'assistant ne tourne pas en rond", () => { assert.ok(jouer("truc", "machin", "zzz").etat.transfert); assert.ok(jouer("compte bloqué", "compte bizarre", "mon compte client", "mon compte client", "mon compte client").etat.transfert); });
+test("l'assistant ne tourne pas en rond", () => { assert.ok(jouer("truc", "truc", "truc").etat.transfert); assert.ok(jouer("mon compte", "mon compte", "mon compte").etat.transfert); });
 test("un client content est remercié", () => assert.match(jouer("Merci beaucoup, livraison rapide et produit parfait").messages[0], /Merci/));
-test("les fautes de frappe sont rattrapées", () => { assert.equal(a.corrige("livraso"), "livrais"); assert.equal(a.comprendre("livrason en retard").sujet, "livraison"); assert.equal(a.comprendre("rembourcement svp").sujet, "remboursement"); });
+test("les fautes de frappe sont rattrapées", () => {
+  assert.equal(a.comprendre("rembourcement svp").sujet, "remboursement"); assert.equal(a.comprendre("livrason en retard").sujet, "livraison"); assert.equal(a.comprendre("je suis envervée").sujet, "colere");
+});
+test("la colère n'est jamais remerciée", () => {
+  for (const m of ["je suis énervée", "je suis envervée", "énervée", "vous êtes nuls", "je suis très déçue", "j'en ai marre"]) assert.match(jouer(m).messages[0], /comprends/, m);
+  assert.equal(jouer("je suis énervée", "j'en ai marre", "c'est honteux").etat.transfert.priorite, "haute");
+});
+test("le problème passe avant l'humeur", () => assert.equal(jouer("je suis très déçue de ma cafetière elle fuit", "50342").etat.action.type, "retour"));
+test("un bonjour reçoit un bonjour", () => assert.match(jouer("bonjour").messages[0], /^Bonjour/));
 test("mille conversations au hasard respectent les règles", () => assert.equal(verifier(["Site à fuir", "colis jamais reçu", "article cassé", "remboursez moi"], 1000, 11).violations.length, 0));

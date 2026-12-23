@@ -2,7 +2,7 @@
 
 **Démo :** https://daguima2296.github.io/projets/pilotage-prevoyance.html
 
-Étude sur des **données réelles** : les triangles de paiements de 277 portefeuilles d'assureurs américains, de 1998 à 2007, comparés à ce qui a été payé jusqu'en 2016. Projet réalisé en 2026 avec l'aide de Claude.
+Étude sur des **données réelles** : les triangles de paiements de 277 portefeuilles d'assureurs américains, de 1998 à 2007, comparés à ce qui a été payé jusqu'en 2016. Projet de 2026.
 
 **Résultat :** la marge à 90 % de la formule de Mack ne contient la réalité que 71 % du temps. Élargie d'un facteur 1,84 appris sur 1988-1997, elle atteint 90 %.
 

@@ -1,65 +1,72 @@
-"""Entraîne les deux modèles de l'assistant (sujet, satisfaction) et les exporte pour le navigateur.
+"""Entraîne la compréhension de l'assistant et l'exporte pour le navigateur.
 
+    python -m spacy download fr_core_news_lg
     python entrainer.py avis.csv controle.csv
 
-    avis.csv : note, commentaire. controle.csv : original (avis réservés à la note, jamais appris).
+avis.csv : note, commentaire. controle.csv : original (avis réservés à la note, jamais appris).
 """
 import json
 import sys
 
 import numpy as np
 import pandas as pd
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.feature_selection import chi2
-from sklearn.linear_model import LogisticRegression
 
+from assistant.lecteur import Lecteur, Vecteurs, mots
 from assistant.sujets import SUJETS, etiqueter
-from assistant.texte import traits
 
-TAILLE = 2200
-POIDS = 12
-DOUTE = 8
+POIDS_AVIS, POIDS_PHRASES, POIDS_VARIES = .15, 4, .6  # un avis raconte, un message de chat demande : les phrases de chat comptent plus
 
 
-def amortir(x):
-    """Ramène les messages à la même longueur, sauf les très courts : un seul mot connu ne rend pas sûr de soi."""
-    n = np.sqrt(np.asarray(x.multiply(x).sum(axis=1)).ravel() + DOUTE ** 2)
-    return x.multiply(1 / n[:, None]).tocsr()
+def charger_spacy():
+    import spacy
+    v = spacy.load("fr_core_news_lg", exclude=["parser", "ner", "tagger", "morphologizer", "lemmatizer", "attribute_ruler"]).vocab
+    cles = [(v.strings[k], r) for k, r in v.vectors.key2row.items()]
+    return [m for m, _ in cles], v.vectors.data[[r for _, r in cles]]
 
 
-def entrainer(avis: pd.DataFrame, exclus: set[str], phrases: dict[str, list[str]], taille: int = TAILLE) -> dict:
-    avis = avis.drop_duplicates("commentaire").dropna(subset=["commentaire"])
-    avis = avis[~avis.commentaire.isin(exclus)]
-    negatifs = avis[avis.note <= 2].copy()
-    negatifs["sujet"] = negatifs.commentaire.map(etiqueter)
-    clairs = negatifs.dropna(subset=["sujet"])
-    tranches = avis[avis.note != 3]
-    # Un avis raconte, un message de chat demande. Quelques phrases courtes, écrites à la main, pèsent plus lourd.
-    courtes = pd.DataFrame([(p, s) for s, l in phrases.items() for p in l], columns=["commentaire", "sujet"])
-    appris, poids = pd.concat([clairs, courtes]), np.r_[np.ones(len(clairs)), np.full(len(courtes), POIDS)]
+def varier(phrases: dict, gabarits: dict, n: int = 2500, graine: int = 0) -> list[tuple[str, str]]:
+    """Des phrases combinées : le même problème avec d'autres objets, ou précédé d'une humeur.
 
-    # Un vocabulaire commun aux deux modèles : les mots utiles pour l'un ou pour l'autre.
-    v = TfidfVectorizer(analyzer=traits, min_df=12, sublinear_tf=True).fit(avis.commentaire)
-    des_phrases = {t for p in courtes.commentaire for t in traits(p)}
-    a, b = chi2(v.transform(clairs.commentaire), clairs.sujet)[0], chi2(v.transform(tranches.commentaire), tranches.note > 3)[0]
-    garde = np.union1d(np.argsort(-np.nan_to_num(a))[: int(taille * .7)], np.argsort(-np.nan_to_num(b))[: int(taille * .4)])
-    noms = v.get_feature_names_out()
-    vocab = sorted(set(noms[garde]) | (des_phrases & set(noms)))
-    v = TfidfVectorizer(analyzer=traits, vocabulary=vocab, sublinear_tf=True, norm=None).fit(avis.commentaire)
+    Sans cela, le modèle croit que « casque » annonce une panne. L'objet ne doit rien dire du sujet.
+    """
+    alea, sortie = np.random.default_rng(graine), []
+    modeles = [(m, s) for s, l in gabarits["modeles"].items() for m in l]
+    problemes = [(p, s) for s, l in phrases.items() if s in SUJETS for p in l]
+    for _ in range(n):
+        if alea.random() < .6:
+            m, s = modeles[alea.integers(len(modeles))]
+            t = m.replace("{o}", str(alea.choice(gabarits["objets"])))
+        else:
+            t, s = problemes[alea.integers(len(problemes))]
+        if s in SUJETS and alea.random() < .35:
+            t = str(alea.choice(gabarits["humeurs"])) + ", " + t
+        sortie.append((t, s))
+    return sorted(set(sortie))
 
-    sujet = LogisticRegression(C=2, max_iter=2000, class_weight="balanced").fit(amortir(v.transform(appris.commentaire)), appris.sujet, sample_weight=poids)
-    content = LogisticRegression(C=2, max_iter=2000, class_weight="balanced").fit(amortir(v.transform(tranches.commentaire)), tranches.note > 3)
-    ordre = [list(sujet.classes_).index(s) for s in SUJETS]
-    return {
-        "sujets": SUJETS, "doute": DOUTE, "n_avis": len(avis), "n_negatifs": len(negatifs), "n_clairs": len(clairs),
-        "biais": [round(float(x), 4) for x in sujet.intercept_[ordre]] + [round(float(content.intercept_[0]), 4)],
-        "mots": {m: [round(float(v.idf_[i]), 2)] + [round(float(x), 2) for x in sujet.coef_[ordre, i]] + [round(float(content.coef_[0, i]), 2)] for i, m in enumerate(vocab)},
-    }
+
+def donnees(avis: pd.DataFrame, phrases: dict[str, list[str]], gabarits: dict):
+    """Les avis négatifs au sujet évident, de courts avis satisfaits, et les phrases de chat écrites à la main."""
+    neg = avis[avis.note <= 2].copy()
+    neg["sujet"] = neg.commentaire.map(etiqueter)
+    clairs = neg.dropna(subset=["sujet"])
+    contents = avis[(avis.note == 5) & (avis.commentaire.str.split().str.len() < 25)].sample(1500, random_state=0)
+    chat = [(p, s) for s, l in phrases.items() for p in l]
+    varies = varier(phrases, gabarits)
+    textes = [*clairs.commentaire, *contents.commentaire, *(p for p, _ in chat), *(p for p, _ in varies)]
+    cibles = [*clairs.sujet, *["satisfait"] * len(contents), *(s for _, s in chat), *(s for _, s in varies)]
+    poids = np.r_[np.full(len(clairs) + len(contents), POIDS_AVIS), np.full(len(chat), POIDS_PHRASES), np.full(len(varies), POIDS_VARIES)]
+    return textes, cibles, poids, chat, len(neg), len(clairs)
 
 
 if __name__ == "__main__":
-    avis = pd.read_csv(sys.argv[1])
-    controle = pd.read_csv(sys.argv[2])
-    m = entrainer(avis, set(controle.original), json.load(open("phrases.json")))
-    json.dump(m, open("modele.json", "w"), ensure_ascii=False, separators=(",", ":"))
-    print(len(m["mots"]), "mots,", m["n_clairs"], "messages clairs sur", m["n_negatifs"])
+    avis = pd.read_csv(sys.argv[1]).dropna(subset=["commentaire"]).drop_duplicates("commentaire")
+    avis = avis[~avis.commentaire.isin(set(pd.read_csv(sys.argv[2]).original))]
+    phrases = json.load(open("phrases.json", encoding="utf-8"))
+    textes, cibles, poids, chat, n, c = donnees(avis, phrases, json.load(open("gabarits.json", encoding="utf-8")))
+    v = Vecteurs(list(avis.commentaire), {m for p in textes[-len(chat) - 2500:] for m in mots(p)}, *charger_spacy())
+    lecteur = Lecteur(v).apprendre(textes, cibles, poids, textes + [p for p, _ in chat] * 2)
+    for nom, objet in (("vecteurs", v), ("modele", lecteur)):
+        json.dump(objet.exporter(), open(nom + ".json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    temoins = ["je suis énervée", "Colis jamais reçu, 3 mails !!", "rembourcement svp", "J'ai cassé l'œuf"]
+    json.dump([[t, [round(float(x), 6) for x in p]] for t, p in zip(temoins, lecteur.probas(temoins))], open("tests/temoins.json", "w"), ensure_ascii=False)
+    print(len(v.voc), "mots,", c, "avis clairs sur", n, "négatifs,", len(chat), "phrases de chat")

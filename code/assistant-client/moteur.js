@@ -1,48 +1,27 @@
 /* Le moteur de l'assistant. Le même fichier tourne sur le site et dans les tests.
-   comprendre() lit le message ; repondre() applique les règles de la boutique. Aucune réponse n'est inventée :
+   lecteur.js lit le message ; repondre() applique les règles de la boutique. Aucune réponse n'est inventée :
    le modèle choisit un sujet, les règles décident, et chaque action attend un « oui ». */
 (function (hors) {
   "use strict";
   const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
   const VIDES = new Set("je tu il elle on nous vous ils elles le la les un une des de du et est es en au aux ce ces cet cette mon ma mes que qui ne se me si sur pour par avec dans mais ou ai ont etait etre avoir plus tres tout fait cela suis sont ete".split(" "));
   const lettres = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  const mots = t => (lettres(t).match(/[a-z]{2,}/g) || []).map(m => m.slice(0, 7));
+  const mots = t => lettres(t).match(/[a-z]{2,}/g) || [];
   const jours = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
   const date = d => { const [, m, j] = d.split("-"); return `${+j === 1 ? "1er" : +j} ${MOIS[m - 1]}`; };
   const euros = v => v.toLocaleString("fr-FR", { minimumFractionDigits: v % 1 ? 2 : 0 }) + "\u00a0€";
 
-  /* Une lettre en trop, en moins, changée ou deux lettres inversées. Un mot coupé à sept lettres se décale d'un cran. */
-  function proche(a, b) {
-    if (Math.abs(a.length - b.length) > 1) return false;
-    let i = 0; while (i < a.length && a[i] === b[i]) i++;
-    const x = a.slice(i), y = b.slice(i);
-    return x.slice(1) === y.slice(1) || x === y.slice(1) || x.slice(1) === y || (a.length === 7 && b.length === 7 && (x.slice(0, -1) === y.slice(1) || x.slice(1) === y.slice(0, -1))) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
-  }
+  /* lire : la fonction de lecture ; boutique : commandes, règles et date. */
+  function creer(lire, boutique) {
+    const { commandes: C, regles: R, aujourdhui: J } = boutique;
 
-  function creer(modele, boutique) {
-    const { commandes: C, regles: R, aujourdhui: J } = boutique, S = modele.sujets, V = modele.mots;
-    const simples = Object.keys(V).filter(m => !m.includes(" ") && m.length > 4), memo = {};
-    const corrige = m => {
-      if (m in V || m.length < 5) return m;
-      if (!(m in memo)) memo[m] = simples.filter(s => proche(m, s)).sort((a, b) => V[a][0] - V[b][0])[0] || m;
-      return memo[m];
-    };
-
-    function comprendre(texte, correction = true) {
-      const lus = mots(texte), m = correction ? lus.map(corrige) : lus, tf = {};
-      m.forEach((x, i) => { [x, i && m[i - 1] + " " + x].forEach(t => { if (t && Object.hasOwn(V, t)) tf[t] = (tf[t] || 0) + 1; }); });
-      const poids = Object.entries(tf).map(([t, n]) => [t, (1 + Math.log(n)) * V[t][0]]), norme = Math.hypot(modele.doute, ...poids.map(p => p[1]));
-      const s = [...modele.biais], apport = {};
-      poids.forEach(([t, p]) => { for (let k = 0; k <= S.length; k++) s[k] += p / norme * V[t][k + 1]; });
-      const max = Math.max(...s.slice(0, -1)), e = s.slice(0, -1).map(x => Math.exp(x - max)), somme = e.reduce((a, b) => a + b, 0);
-      const probas = Object.fromEntries(S.map((n, i) => [n, poids.length ? e[i] / somme : 1 / S.length]));
-      const sujet = S.reduce((a, b) => probas[b] > probas[a] ? b : a), k = S.indexOf(sujet) + 1;
-      poids.forEach(([t, p]) => { const v = p / norme * V[t][k]; if (v > .12) t.split(" ").forEach(x => apport[x] = (apport[x] || 0) + v); });
-      const utiles = [...new Set((texte.match(/[\p{L}]{2,}/gu) || []).filter(x => { const [r] = mots(x); return r && !VIDES.has(lettres(x)) && apport[correction ? corrige(r) : r] > .12; }).map(x => x.toLowerCase()))];
-      return { sujet, probas, confiance: probas[sujet], content: poids.length ? 1 / (1 + Math.exp(-s[S.length])) : .5, utiles, connus: poids.length };
+    function comprendre(texte) {
+      const r = lire(texte), k = Object.keys(r.probas).indexOf(r.sujet);
+      const utiles = r.ecrits.filter((m, i) => { const p = r.part[i], poids = p[k] - p.reduce((a, b) => a + b, 0) / p.length; return !VIDES.has(m) && poids > .45; });
+      return { sujet: r.sujet, probas: r.probas, confiance: r.confiance, connus: r.connus, utiles: [...new Set(utiles)] };
     }
 
-    const nouveau = () => ({ attend: null, sujet: null, commande: null, action: null, echecs: 0, faits: [], actions: [], transfert: null, dit: [], dernier: "", repete: 0 });
+    const nouveau = () => ({ attend: null, sujet: null, commande: null, action: null, echecs: 0, colere: 0, faits: [], actions: [], transfert: null, dit: [], dernier: "", repete: 0 });
     const SEUIL = .5, CHOIX = ["Livraison", "Remboursement", "Produit reçu", "Compte ou paiement", "Parler à quelqu'un"];
     const est = (t, r) => r.test(t);
 
@@ -83,7 +62,7 @@
       function traiter() {
         const c = cmd();
         if (e.sujet === "compte") { attendre("compte", ["Compte bloqué", "Prélèvement inconnu", "Paiement refusé"]); regle("Sujet sensible : questions précises, aucune donnée bancaire"); dire("Je peux vous orienter pour votre compte. Ne m'envoyez jamais votre mot de passe ni votre carte.", "Que se passe-t-il\u00a0?"); return fin(); }
-        if (!c) { attendre("commande", ["Je n'ai pas le numéro"]); regle("Il faut une commande avant de répondre"); dire("Quel est votre numéro de commande\u00a0? Ce sont cinq chiffres, dans l'e-mail de confirmation."); return fin(); }
+        if (!c) { attendre("commande", ["Je n'ai pas le numéro"]); regle("Il faut une commande avant de répondre"); if (e.sujet === "produit") dire("Je suis désolé que l'article pose problème."); dire("Quel est votre numéro de commande\u00a0? Ce sont cinq chiffres, dans l'e-mail de confirmation."); return fin(); }
         if (e.sujet === "service") { regle("Client déjà en attente : on ne le fait pas recommencer"); fait("Attend une réponse à une demande précédente"); dire("Je suis désolé que personne ne vous ait répondu."); return transferer("Demande restée sans réponse", "haute"); }
         if (c.statut === "retour_recu") {
           const n = jours(c.retour, J); fait(`Retour reçu il y a ${n} jours`);
@@ -117,7 +96,7 @@
       e.dit.push(texte);
       if (e.transfert) { regle("Conversation déjà transmise"); dire("Un conseiller a votre dossier. Vous pouvez recommencer une conversation pour une autre demande."); return fin(); }
 
-      const n = comprendre(texte), numero = (t.match(/\b\d{5}\b/g) || []).find(x => Object.hasOwn(C, x)), faux = !numero && (t.match(/\b\d{4,7}\b/) || [])[0];
+      const n = comprendre(texte.replace(/^\s*(bonjour|bonsoir|salut|hello|bjr)( (madame|monsieur|à tous))?[\s,.!]*(?=\S)/i, "")), numero = (t.match(/\b\d{5}\b/g) || []).find(x => Object.hasOwn(C, x)), faux = !numero && (t.match(/\b\d{4,7}\b/) || [])[0];
       Object.assign(lu, n);
       if (numero) { if (numero !== e.commande) { e.commande = numero; e.action = null; if (e.attend === "accord" || e.attend === "voisin") e.attend = null; } lu.infos.push(`Commande ${numero}`); fait(`Commande ${numero}, ${C[numero].article}, ${euros(C[numero].montant)}`); }
 
@@ -156,7 +135,7 @@
       if (est(t, /bon d'?achat|geste commercial|code promo|dedommag|compensation|reduction|cadeau/)) { regle("Aucun cadeau promis : l'ancien assistant offrait 10 € à tort"); fait("Demande un geste commercial"); dire("Je ne peux pas accorder de geste commercial, et je préfère vous le dire."); attendre(null, ["Parler à quelqu'un", "Non merci"]); dire("Un conseiller peut étudier votre demande."); return fin(); }
       const court = mots(t).length <= 5;
       if (!numero && court && est(t, /^(non|rien|c'est tout|merci|au revoir|bonne (journee|soiree))[ ,]*(merci|c'est tout|beaucoup|au revoir)?[ .!]*$/)) { regle("Fin de conversation"); e.attend = null; e.sujet = null; dire("Merci, bonne journée\u00a0!"); return fin(); }
-      if (!numero && court && est(t, /^(bonjour|bonsoir|salut|hello|coucou|bjr)/) && n.confiance < .6) { regle("Salutation"); dire("Bonjour\u00a0! Que se passe-t-il\u00a0?"); choix = CHOIX; return fin(); }
+      if (!numero && court && est(t, /^(bonjour|bonsoir|salut|hello|coucou|bjr)/) && (n.confiance < .6 || ["autre", "satisfait"].includes(n.sujet))) { regle("Salutation"); dire("Bonjour\u00a0! Que se passe-t-il\u00a0?"); choix = CHOIX; return fin(); }
 
       /* 5. Le sujet, par le modèle, s'il est assez sûr. */
       const bouton = { "livraison": "livraison", "remboursement": "remboursement", "produit recu": "produit", "compte ou paiement": "compte" }[t];
@@ -164,14 +143,23 @@
       if (bouton) { e.sujet = bouton; e.echecs = 0; return traiter(); }
       if (numero && !sans && e.sujet) { e.echecs = 0; return traiter(); }
       if (faux && !numero && (e.attend === "commande" || !sans)) { regle("Commande inconnue : on ne devine pas"); attendre("commande", ["Je n'ai pas le numéro"]); return echec(`Je ne trouve pas de commande ${faux}. Pouvez-vous vérifier le numéro\u00a0?`); }
-      if (n.content > .8 && n.connus > 1 && !e.attend && !numero) { regle("Client satisfait : on remercie, sans chercher un problème"); dire("Merci, ça fait plaisir à lire\u00a0! Je transmets à l'équipe."); return autre(); }
-      if (n.confiance >= SEUIL && n.connus) { e.sujet = n.sujet; e.echecs = 0; return traiter(); }
+      const sur = n.confiance >= SEUIL && n.connus, probleme = !["colere", "satisfait", "autre"].includes(n.sujet);
+      if (sur && probleme) { e.sujet = n.sujet; e.echecs = 0; return traiter(); }
+      if (sur && n.sujet === "colere") {
+        fait("Client en colère"); e.colere++;
+        if (e.colere >= 3) { regle("Colère qui dure : un humain prend le relais"); dire("Je vois que je n'arrange rien, et je le regrette."); return transferer("Client en colère", "haute"); }
+        regle("Colère : on reconnaît le problème avant de poser une question");
+        if (e.attend === "commande") { dire("Je comprends votre colère. Avec le numéro de commande, je regarde tout de suite. Sinon, un conseiller peut prendre le relais."); choix = ["Je n'ai pas le numéro", "Parler à quelqu'un"]; return fin(); }
+        e.attend = null; dire(e.colere === 1 ? "Je comprends, et je suis désolé. Dites-moi ce qui s'est passé, je m'en occupe." : "Vous avez raison d'être en colère. Est-ce que l'un de ces sujets correspond\u00a0?"); choix = CHOIX; return fin();
+      }
+      if (sur && n.sujet === "satisfait" && n.confiance >= .7 && !e.colere && !e.attend && !numero) { regle("Client satisfait : on remercie, sans chercher un problème"); dire("Merci, ça fait plaisir à lire\u00a0! Je transmets à l'équipe."); return autre(); }
+      if (sur && n.sujet === "autre" && !e.attend && !numero) { regle("Hors sujet : on le dit, sans inventer de réponse"); return echec("Je ne sais m'occuper que de vos commandes\u00a0: livraison, remboursement, article reçu, compte. Je peux vous aider là-dessus\u00a0?", CHOIX); }
       if (numero && e.sujet) { e.echecs = 0; return traiter(); }
       if (e.attend === "commande") { regle("Numéro attendu"); return echec("Il me faut votre numéro de commande, cinq chiffres.", ["Je n'ai pas le numéro"]); }
       regle("Pas assez sûr : on demande au lieu de deviner"); e.attend = null;
       return echec(numero ? `J'ai trouvé la commande ${numero}. Quel est le problème\u00a0?` : "Je ne suis pas sûr de comprendre. De quoi s'agit-il\u00a0?", CHOIX);
     }
-    return { nouveau, comprendre, repondre, corrige };
+    return { nouveau, comprendre, repondre };
   }
-  hors.creerAssistant = creer; hors.decouperMots = mots;
+  hors.creerAssistant = creer;
 })(typeof module !== "undefined" ? module.exports : window);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lire 41 000 avis clients | Daniela</title>
-<meta name="description" content="Un modèle qui estime si un client est satisfait et montre les mots qui comptent. À essayer en direct.">
+<meta name="description" content="Un modèle qui estime si un client est satisfait et repère les compliments ironiques. À essayer en direct.">
 <meta name="theme-color" content="#2e0619">
 <link rel="preload" href="../assets/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
@@ -19,7 +19,7 @@
 <div class="ouverture">
   <a class="retour" href="../#projets">Tous les projets</a>
   <h1>Lire 41&nbsp;000 avis clients</h1>
-  <div><p class="fort">Un modèle qui estime si un client est satisfait et montre les mots qui comptent. À essayer en direct.</p><p class="quand">Projet personnel</p><p class="quand">Python, scikit-learn</p></div>
+  <div><p class="fort">Un modèle qui estime si un client est satisfait et repère les compliments ironiques. À essayer en direct.</p><p class="quand">Projet personnel</p><p class="quand">Python, scikit-learn, spaCy</p></div>
 </div>
 <div class="clair"><section class="bloc" id="demo">
     <div class="essai" style="margin-top:0">
@@ -27,15 +27,18 @@
         <h3>À vous d'écrire un avis</h3>
         <label for="avis">Le modèle le lit pendant que vous tapez.</label>
         <textarea id="avis" rows="4" maxlength="600" spellcheck="false">Livraison rapide, mais le produit ne fonctionne pas et le service client ne répond jamais.</textarea>
-        <div class="exemples"><button type="button">Je n'ai pas été déçue, je recommande</button><button type="button">Aucun remboursement après deux mois</button><button type="button">J'adore quand mon colis arrive en retard</button></div>
+        <div class="exemples"><button type="button">Je n'ai pas été déçue, je recommande</button><button type="button">Aucun remboursement après deux mois</button><button type="button">J'adore quand mon colis arrive en retard</button><button type="button">Bravo, trois semaines pour un colis vide</button></div>
       </div>
       <div class="lecture">
         <p class="verdict" aria-live="polite"></p>
         <div class="jauge" aria-hidden="true"><i></i></div>
+        <p class="pourquoi"></p>
         <p class="mots" aria-hidden="true"></p>
-        <p class="legende">En bleu, les mots qui tirent vers «&nbsp;satisfait&nbsp;», en rouge vers «&nbsp;pas satisfait&nbsp;». L'ironie lui échappe encore. C'est une version allégée du modèle, qui tourne dans votre navigateur&nbsp;: rien n'est envoyé.</p>
+        <p class="legende">En bleu, les mots qui tirent vers «&nbsp;satisfait&nbsp;», en rouge vers «&nbsp;pas satisfait&nbsp;». Un trait ondulé souligne un compliment moqueur. Tout tourne dans votre navigateur&nbsp;: rien n'est envoyé.</p>
+        <p class="legende"><b>Modèles&nbsp;:</b> vecteurs de mots fastText français (spaCy, fr_core_news_lg), TF-IDF et régression logistique.</p>
       </div>
     </div>
+    <div class="essai" style="margin-top:0" style="margin-top:72px"><div><h3>Comment il repère l'ironie</h3><p>Il cache le compliment et relit le reste. S'il ne reste qu'une plainte, le compliment se moquait. Un «&nbsp;mais&nbsp;» entre les deux annonce au contraire une nuance.</p></div><div><p>Sur 60 phrases jamais vues, il en comprend 47, contre 42 pour la version précédente. Il manque encore les moqueries sans mot de plainte, comme «&nbsp;Toujours aussi ponctuels, quatre jours après la date&nbsp;».</p></div></div>
 </section></div>
 <section id="histoire" data-debut="1" data-fin="4" aria-label="Les avis, du désordre au modèle">
   <div class="scene">
@@ -70,10 +73,10 @@
     <h2>Le nettoyage effaçait le mot «&nbsp;pas&nbsp;»</h2>
     <div class="grille">
       <div>
-        <p class="fort">En 2023, j'ai créé VerbaSatisPyzer pour prédire la satisfaction d'un client à partir de son avis. En le reprenant en 2026 avec l'aide de Claude, j'ai trouvé une erreur classique.</p>
+        <p class="fort">En 2023, j'ai créé VerbaSatisPyzer pour prédire la satisfaction d'un client à partir de son avis. En le reprenant en 2026, j'ai trouvé une erreur classique.</p>
         <p>Le nettoyage du texte retirait les petits mots jugés inutiles, dont «&nbsp;ne&nbsp;» et «&nbsp;pas&nbsp;». Un tiers des avis en contiennent. «&nbsp;Je ne suis pas satisfait&nbsp;» devenait «&nbsp;satisfait&nbsp;».</p>
         <p>La nouvelle version garde la négation et la rattache aux mots qui suivent. Le modèle reste une régression logistique&nbsp;: rapide, et facile à expliquer à un métier.</p>
-        <p class="legende">Python, scikit-learn, spaCy, Keras et Streamlit en 2023. Python et scikit-learn en 2026.</p>
+        <p class="legende">Python, scikit-learn, spaCy, Keras et Streamlit en 2023. Python, scikit-learn et spaCy en 2026.</p>
         <p class="code"><a href="https://github.com/daguima2296/verbasatispyzer-v2">Voir le code de VerbaSatisPyzer</a></p>
       </div>
       <div>
@@ -100,6 +103,7 @@
 </section>
 </main>
 <script src="../assets/avis.js"></script>
+<script src="../assets/donnees/verbasatispyzer.js"></script>
 <script src="../assets/demo.js"></script>
 </body>
 </html>

@@ -256,3 +256,5 @@ input[type="search"]:focus-visible { outline: 3px solid #0f6fb8; outline-offset:
 .commandes span { font-weight: 600; } .commandes small { font-size: 1rem; color: var(--prune); }
 @media (max-width: 820px) { .chat { grid-template-columns: minmax(0, 1fr); } .fil { height: 400px; padding: 14px; } }
 @media (prefers-reduced-motion: reduce) { .lecture .piste i { transition: none; } }
+.mots .moque { background: none; text-decoration: underline wavy #c4302a 2px; text-underline-offset: 6px; }
+.pourquoi { margin-top: 14px; font-weight: 600; } .pourquoi:empty { display: none; }

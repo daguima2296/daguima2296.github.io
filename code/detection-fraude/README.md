@@ -2,7 +2,7 @@
 
 **Démo :** https://daguima2296.github.io/projets/detection-fraude.html
 
-Données entièrement fictives. Projet réalisé en 2026 avec l'aide de Claude, sans aucun code ni donnée de mission.
+Données entièrement fictives. Projet de 2026, sans aucun code ni donnée de mission.
 
 ## Choix de méthode
 - **Ne jamais utiliser le futur.** Les 22 variables sont calculées avec ce qui était connu le jour du dépôt. Une fraude n'entre dans l'historique d'un médecin que 60 jours plus tard, après le contrôle. Un test automatique efface le futur et vérifie que rien ne bouge.

@@ -2,7 +2,7 @@
 
 **Démo :** https://daguima2296.github.io/projets/prediction-resiliation.html
 
-Données entièrement fictives. Projet réalisé en 2026 avec l'aide de Claude, sans aucun code ni donnée de mission.
+Données entièrement fictives. Projet de 2026, sans aucun code ni donnée de mission.
 
 ## Choix de méthode
 - **Prévoir quand, pas seulement qui.** Le modèle estime un risque de départ pour chaque mois, sur 294 000 mois-clients. On en tire une courbe complète au lieu d'un simple oui ou non.

@@ -4,419 +4,559 @@
   "acceptes": [
    "livraison"
   ],
-  "texte": "vous l'avez envoyé quand mon paquet"
+  "texte": "mon bouquet n'est pas là"
  },
  {
   "sujet": "livraison",
   "acceptes": [
    "livraison"
   ],
-  "texte": "je l'attends toujours"
+  "texte": "vous deviez passer ce matin"
  },
  {
   "sujet": "livraison",
   "acceptes": [
    "livraison"
   ],
-  "texte": "le livreur est passé quand j'étais au travail"
+  "texte": "la commande est bloquée à l'entrepôt depuis lundi"
  },
  {
   "sujet": "livraison",
   "acceptes": [
    "livraison"
   ],
-  "texte": "mon colis tourne depuis une semaine"
+  "texte": "elle est où ma poussette"
  },
  {
   "sujet": "livraison",
   "acceptes": [
    "livraison"
   ],
-  "texte": "livraison prévue demain c'est sûr"
+  "texte": "le livreur a fait demi-tour"
  },
  {
   "sujet": "livraison",
   "acceptes": [
    "livraison"
   ],
-  "texte": "on m'a dit vendredi et on est mercredi"
+  "texte": "aucune trace de mon envoi"
  },
  {
   "sujet": "livraison",
   "acceptes": [
    "livraison"
   ],
-  "texte": "j'ai rien dans ma boîte aux lettres"
+  "texte": "je l'aurai avant dimanche"
  },
  {
   "sujet": "livraison",
   "acceptes": [
    "livraison"
   ],
-  "texte": "le point relais n'a pas mon colis"
+  "texte": "on m'a livré la commande d'un inconnu, où est la mienne"
  },
  {
   "sujet": "livraison",
   "acceptes": [
    "livraison"
   ],
-  "texte": "mon casque n'arrive jamais"
+  "texte": "ça fait un mois que j'attends ce miroir"
  },
  {
   "sujet": "livraison",
   "acceptes": [
    "livraison"
   ],
-  "texte": "y a du retard ou quoi"
+  "texte": "le statut dit expédié depuis huit jours"
  },
  {
   "sujet": "remboursement",
   "acceptes": [
    "remboursement"
   ],
-  "texte": "je veux me faire rembourser"
+  "texte": "je préfère qu'on annule tout"
  },
  {
   "sujet": "remboursement",
   "acceptes": [
    "remboursement"
   ],
-  "texte": "pouvez-vous annuler svp"
+  "texte": "j'aimerais retourner ce manteau"
  },
  {
   "sujet": "remboursement",
   "acceptes": [
    "remboursement"
   ],
-  "texte": "je le renvoie comment"
+  "texte": "vous me devez de l'argent"
  },
  {
   "sujet": "remboursement",
   "acceptes": [
    "remboursement"
   ],
-  "texte": "j'ai plus besoin de la lampe je peux la rendre"
+  "texte": "j'ai rendu le miroir le 2 et toujours aucun virement"
  },
  {
   "sujet": "remboursement",
   "acceptes": [
    "remboursement"
   ],
-  "texte": "j'ai toujours pas mes sous"
+  "texte": "finalement je n'en ai pas besoin"
  },
  {
   "sujet": "remboursement",
   "acceptes": [
    "remboursement"
   ],
-  "texte": "remboursement refusé pourquoi"
+  "texte": "je peux avoir mon argent plutôt qu'un bon"
  },
  {
   "sujet": "remboursement",
   "acceptes": [
    "remboursement"
   ],
-  "texte": "j'ai changé d'avis pour les romans"
+  "texte": "stoppez ma commande svp"
  },
  {
   "sujet": "remboursement",
   "acceptes": [
    "remboursement"
   ],
-  "texte": "combien de temps pour être remboursé"
+  "texte": "la poussette ne me va pas, je la renvoie"
  },
  {
   "sujet": "remboursement",
   "acceptes": [
    "remboursement"
   ],
-  "texte": "vous me devez 64 euros"
+  "texte": "combien de jours pour récupérer la somme"
  },
  {
   "sujet": "remboursement",
   "acceptes": [
    "remboursement"
   ],
-  "texte": "retour gratuit ou pas"
+  "texte": "c'est quoi la procédure de retour"
  },
  {
   "sujet": "produit",
   "acceptes": [
    "produit"
   ],
-  "texte": "la cafetière ne chauffe pas"
+  "texte": "le miroir est fêlé"
  },
  {
   "sujet": "produit",
   "acceptes": [
    "produit"
   ],
-  "texte": "il manque le chargeur"
+  "texte": "la poussette grince et une roue s'est détachée"
  },
  {
   "sujet": "produit",
   "acceptes": [
    "produit"
   ],
-  "texte": "c'est pas la bonne couleur"
+  "texte": "ce n'est pas la référence que j'avais choisie"
  },
  {
   "sujet": "produit",
   "acceptes": [
    "produit"
   ],
-  "texte": "l'écran est fissuré"
+  "texte": "il s'éteint au bout de cinq minutes"
  },
  {
   "sujet": "produit",
   "acceptes": [
    "produit"
   ],
-  "texte": "ça marche une fois sur deux"
+  "texte": "le tissu est troué"
  },
  {
   "sujet": "produit",
   "acceptes": [
    "produit"
   ],
-  "texte": "j'ai reçu un livre à la place du casque"
+  "texte": "je reçois du 40 au lieu du 36"
  },
  {
   "sujet": "produit",
   "acceptes": [
    "produit"
   ],
-  "texte": "produit de mauvaise qualité"
+  "texte": "l'appareil surchauffe"
  },
  {
   "sujet": "produit",
   "acceptes": [
    "produit"
   ],
-  "texte": "le robot s'est arrêté d'un coup"
+  "texte": "la moitié des vis manque"
  },
  {
   "sujet": "produit",
   "acceptes": [
    "produit"
   ],
-  "texte": "la lampe est arrivée brisée"
+  "texte": "impossible de le faire fonctionner"
  },
  {
   "sujet": "produit",
   "acceptes": [
    "produit"
   ],
-  "texte": "taille trop petite"
+  "texte": "le manteau a déteint au premier lavage"
  },
  {
   "sujet": "compte",
   "acceptes": [
    "compte"
   ],
-  "texte": "je ne peux plus me connecter"
+  "texte": "je n'arrive pas à ouvrir ma session"
  },
  {
   "sujet": "compte",
   "acceptes": [
    "compte"
   ],
-  "texte": "on m'a débité sans autorisation"
+  "texte": "vous m'avez facturé deux fois"
  },
  {
   "sujet": "compte",
   "acceptes": [
    "compte"
   ],
-  "texte": "ma carte bleue est refusée"
+  "texte": "je ne connais pas cette opération de 29 euros"
  },
  {
   "sujet": "compte",
   "acceptes": [
    "compte"
   ],
-  "texte": "comment arrêter l'abonnement premium"
+  "texte": "le site ne veut pas de ma mastercard"
  },
  {
   "sujet": "compte",
   "acceptes": [
    "compte"
   ],
-  "texte": "j'ai oublié mon mot de passe"
+  "texte": "j'ai perdu mes identifiants"
  },
  {
   "sujet": "compte",
   "acceptes": [
    "compte"
   ],
-  "texte": "mon compte a été suspendu"
+  "texte": "arrêtez de me prélever chaque mois"
  },
  {
   "sujet": "compte",
   "acceptes": [
    "compte"
   ],
-  "texte": "je veux payer en trois fois"
+  "texte": "mon compte a été piraté"
  },
  {
   "sujet": "compte",
   "acceptes": [
    "compte"
   ],
-  "texte": "quelqu'un utilise mon compte"
+  "texte": "je veux changer d'adresse mail"
  },
  {
   "sujet": "compte",
   "acceptes": [
    "compte"
   ],
-  "texte": "vous m'avez prélevé 49 euros"
+  "texte": "je n'ai jamais souscrit à cette offre"
  },
  {
   "sujet": "compte",
   "acceptes": [
    "compte"
   ],
-  "texte": "je veux supprimer mes données de paiement"
+  "texte": "paiement refusé trois fois"
  },
  {
   "sujet": "service",
   "acceptes": [
    "service"
   ],
-  "texte": "ça sonne dans le vide"
+  "texte": "votre standard sonne occupé"
  },
  {
   "sujet": "service",
   "acceptes": [
    "service"
   ],
-  "texte": "vous ne lisez pas mes mails"
+  "texte": "j'ai relancé quatre fois"
  },
  {
   "sujet": "service",
   "acceptes": [
    "service"
   ],
-  "texte": "j'ai contacté le sav trois fois"
+  "texte": "la conseillère m'a raccroché au nez"
  },
  {
   "sujet": "service",
   "acceptes": [
    "service"
   ],
-  "texte": "toujours pas de réponse"
+  "texte": "vous ne tenez pas vos promesses de rappel"
  },
  {
   "sujet": "service",
   "acceptes": [
    "service"
   ],
-  "texte": "votre conseillère m'a mal parlé"
+  "texte": "personne ne prend mon cas au sérieux"
  },
  {
   "sujet": "service",
   "acceptes": [
    "service"
   ],
-  "texte": "on m'a promis un rappel"
+  "texte": "mes mails restent lettre morte"
  },
  {
   "sujet": "service",
   "acceptes": [
    "service"
   ],
-  "texte": "service client injoignable"
+  "texte": "j'attends toujours que quelqu'un me contacte"
  },
  {
   "sujet": "service",
   "acceptes": [
    "service"
   ],
-  "texte": "personne ne s'occupe de mon dossier"
+  "texte": "votre équipe m'a parlé comme à un chien"
  },
  {
   "sujet": "service",
   "acceptes": [
    "service"
   ],
-  "texte": "je vous écris depuis lundi"
+  "texte": "toujours la même réponse automatique"
  },
  {
   "sujet": "service",
   "acceptes": [
    "service"
   ],
-  "texte": "c'est quoi ce service client"
+  "texte": "impossible de parler à un responsable"
+ },
+ {
+  "sujet": "colere",
+  "acceptes": [
+   "colere"
+  ],
+  "texte": "je suis vraiment en rogne"
+ },
+ {
+  "sujet": "colere",
+  "acceptes": [
+   "colere"
+  ],
+  "texte": "c'est du grand n'importe quoi"
+ },
+ {
+  "sujet": "colere",
+  "acceptes": [
+   "colere"
+  ],
+  "texte": "vous m'exaspérez"
+ },
+ {
+  "sujet": "colere",
+  "acceptes": [
+   "colere"
+  ],
+  "texte": "je suis écœurée"
+ },
+ {
+  "sujet": "colere",
+  "acceptes": [
+   "colere"
+  ],
+  "texte": "ça me met hors de moi"
+ },
+ {
+  "sujet": "colere",
+  "acceptes": [
+   "colere"
+  ],
+  "texte": "vous êtes des incompétents"
+ },
+ {
+  "sujet": "colere",
+  "acceptes": [
+   "colere"
+  ],
+  "texte": "j'en peux plus de vous"
+ },
+ {
+  "sujet": "colere",
+  "acceptes": [
+   "colere"
+  ],
+  "texte": "quelle déception"
+ },
+ {
+  "sujet": "colere",
+  "acceptes": [
+   "colere"
+  ],
+  "texte": "je suis verte de rage"
+ },
+ {
+  "sujet": "colere",
+  "acceptes": [
+   "colere"
+  ],
+  "texte": "c'est intolérable"
+ },
+ {
+  "sujet": "satisfait",
+  "acceptes": [
+   "satisfait"
+  ],
+  "texte": "je suis aux anges"
+ },
+ {
+  "sujet": "satisfait",
+  "acceptes": [
+   "satisfait"
+  ],
+  "texte": "la poussette est top"
+ },
+ {
+  "sujet": "satisfait",
+  "acceptes": [
+   "satisfait"
+  ],
+  "texte": "merci infiniment"
+ },
+ {
+  "sujet": "satisfait",
+  "acceptes": [
+   "satisfait"
+  ],
+  "texte": "vous avez assuré"
+ },
+ {
+  "sujet": "satisfait",
+  "acceptes": [
+   "satisfait"
+  ],
+  "texte": "rien à dire, c'est parfait"
+ },
+ {
+  "sujet": "satisfait",
+  "acceptes": [
+   "satisfait"
+  ],
+  "texte": "ma mère est ravie du manteau"
+ },
+ {
+  "sujet": "satisfait",
+  "acceptes": [
+   "satisfait"
+  ],
+  "texte": "très bonne expérience"
+ },
+ {
+  "sujet": "satisfait",
+  "acceptes": [
+   "satisfait"
+  ],
+  "texte": "je vous mets cinq étoiles"
+ },
+ {
+  "sujet": "satisfait",
+  "acceptes": [
+   "satisfait"
+  ],
+  "texte": "c'est exactement ce que je voulais"
+ },
+ {
+  "sujet": "satisfait",
+  "acceptes": [
+   "satisfait"
+  ],
+  "texte": "franchement chapeau, service impeccable"
  },
  {
   "sujet": "autre",
   "acceptes": [
    "autre"
   ],
-  "texte": "vous livrez en belgique"
+  "texte": "tu connais des blagues"
  },
  {
   "sujet": "autre",
   "acceptes": [
    "autre"
   ],
-  "texte": "bonne année"
+  "texte": "vous vendez des guitares"
  },
  {
   "sujet": "autre",
   "acceptes": [
    "autre"
   ],
-  "texte": "qui t'a créé"
+  "texte": "quelle heure il est à tokyo"
  },
  {
   "sujet": "autre",
   "acceptes": [
    "autre"
   ],
-  "texte": "il fait froid ce matin"
+  "texte": "le miroir fait quelle taille"
  },
  {
   "sujet": "autre",
   "acceptes": [
    "autre"
   ],
-  "texte": "vous faites des cartes cadeaux pour noël"
+  "texte": "qui a écrit les misérables"
  },
  {
   "sujet": "autre",
   "acceptes": [
    "autre"
   ],
-  "texte": "raconte une blague"
+  "texte": "vous recrutez en ce moment"
  },
  {
   "sujet": "autre",
   "acceptes": [
    "autre"
   ],
-  "texte": "deux plus deux"
+  "texte": "t'as quel âge"
  },
  {
   "sujet": "autre",
   "acceptes": [
    "autre"
   ],
-  "texte": "je cherche un cadeau pour ma mère"
+  "texte": "il y a une boutique à lyon"
  },
  {
   "sujet": "autre",
   "acceptes": [
    "autre"
   ],
-  "texte": "quels sont vos horaires"
+  "texte": "la poussette existe en bleu"
  },
  {
   "sujet": "autre",
   "acceptes": [
    "autre"
   ],
-  "texte": "lorem ipsum"
+  "texte": "donne-moi la recette du couscous"
  }
 ]

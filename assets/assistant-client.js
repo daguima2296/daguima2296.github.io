@@ -1,5 +1,5 @@
 (() => {
-  const A = creerAssistant(DONNEES.modele, DONNEES.boutique), fil = $("#fil"), champ = $("#message"), NOMS = { livraison: "Livraison", remboursement: "Remboursement", produit: "Produit", compte: "Compte", service: "Service client" };
+  const A = creerAssistant(creerLecteur(creerVecteurs(DONNEES.vecteurs), DONNEES.modele), DONNEES.boutique), fil = $("#fil"), champ = $("#message"), NOMS = { livraison: "Livraison", remboursement: "Remboursement", produit: "Produit", compte: "Compte", service: "Service client", colere: "Colère", satisfait: "Satisfaction", autre: "Hors sujet" };
   let e;
   const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
   function bulle(qui, t) { const b = el("p", "bulle " + qui); b.append(el("span", "cache", qui === "client" ? "Vous : " : "Assistant : "), t); fil.append(b); fil.scrollTop = fil.scrollHeight; }
@@ -16,7 +16,7 @@
     if (vu || !t) { // un simple numéro ou un « oui » ne change pas le sujet affiché
     $("#sujets").replaceChildren(...Object.keys(NOMS).map(k => { const v = vu ? lu.probas[k] : 0, l = el("li"), h = el("div", "nom"), p = el("div", "piste"), i = el("i"); h.append(el("span", "", NOMS[k]), el("span", "", vu ? pct(v) : "")); i.style.width = v * 100 + "%"; if (vu && k === lu.sujet && v >= .5) l.className = "sur"; p.append(i); l.append(h, p); return l; }));
     const m = $("#mots-lus"); m.replaceChildren();
-    if (lu.utiles && lu.utiles.length) { const u = new Set(lu.utiles); t.split(/([\p{L}]+)/u).forEach(x => m.append(u.has(x.toLowerCase()) ? el("mark", "", x) : x)); } else m.textContent = vu ? "Aucun mot ne pèse vraiment." : "Rien à lire pour l'instant.";
+    if (lu.utiles && lu.utiles.length) { const u = new Set(lu.utiles); t.split(/([\p{L}]+)/u).forEach(x => m.append(u.has(sansAccents(x)) ? el("mark", "", x) : x)); } else m.textContent = vu ? "Aucun mot ne pèse vraiment." : "Rien à lire pour l'instant.";
     }
     const f = [...e.faits, ...e.actions.map(a => "Fait : " + { remboursement: "remboursement de " + nf(a.montant || 0, (a.montant || 0) % 1 ? 2 : 0) + " €", annulation: "commande annulée et remboursée", alerte: "alerte de livraison", retour: "étiquette de retour", enquete: "enquête transporteur" }[a.type])];
     if (e.transfert) f.push("Transmis" + (e.transfert.priorite === "haute" ? " en priorité" : "") + " : " + e.transfert.motif.toLowerCase());

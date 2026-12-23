@@ -2,7 +2,7 @@
 
 **Démo :** https://daguima2296.github.io/projets/parcours-clients.html
 
-Données entièrement fictives. Projet réalisé en 2026 avec l'aide de Claude, sans aucun code ni donnée de mission.
+Données entièrement fictives. Projet de 2026, sans aucun code ni donnée de mission.
 
 ## Choix de méthode
 - **Reconstruire les parcours en SQL.** Des fonctions de fenêtrage remettent les événements dans l'ordre, découpent les visites après 30 minutes d'inactivité et ne comptent une étape que si la précédente a eu lieu avant.

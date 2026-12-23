@@ -2,7 +2,7 @@
 
 **Démo :** https://daguima2296.github.io/projets/prevision-tresorerie.html
 
-Étude sur des **données réelles**, réalisée en 2026 avec l'aide de Claude.
+Étude sur des **données réelles**, réalisée en 2026.
 
 **Résultat :** un modèle fondé sur l'échéancier de l'État réduit l'erreur d'un tiers par rapport à la moyenne, et sa marge à 90 % contient 90 % des jours.
 

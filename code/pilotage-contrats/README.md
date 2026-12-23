@@ -2,7 +2,7 @@
 
 **Démo :** https://daguima2296.github.io/projets/pilotage-contrats.html
 
-Étude sur des **données réelles**, réalisée en 2026 avec l'aide de Claude.
+Étude sur des **données réelles**, réalisée en 2026.
 
 **Résultat :** 507 marchés de travaux s'arrêtent dans le dernier quart de point avant 15 % de hausse, contre 204 dans le quart suivant. Le surplus est estimé à 439 marchés (marge à 95 % : 345 à 553).
 
